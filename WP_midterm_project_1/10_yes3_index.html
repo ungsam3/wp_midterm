@@ -84,7 +84,7 @@
         <span class="main1_scroll">SCROLL</span> <!--span으로 해놓고 css로 위치 잡는 게 편하다고 함-->
     </section>
 
-    <!--메인2:about us 소개, 주요활동 사진, 캘린더--------------------->
+    <!--메인2:about us 소개, 주요활동 사진, 엉뚱한 발명품--------------------->
     <section class="main2" id="aboutus">
         <!--배경 장식: 별 / 전구 테두리 네온사인 / 크레용 글씨-->
         <div class="deco" aria-hidden="true">
@@ -97,7 +97,7 @@
         <div class="main2_factors">
             <div class="main2_left">
                 <div class="main2_1">
-                    <h2>엉뚱한사람들</h2>
+                    <h2>엉뚱한 <span class="people">사람들</span></h2>
                     <p class="aboutungsa">2002년 여대 최초로 만들어진 발명동아리로, 다양한 전공과 학년의 사람들이 모였습니다. 엉뚱하고 톡톡튀는 아이디어를 구현해보는 활동을 진행합니다. 또한, 각종 발명관련
                         대회를 참가하며 우수한 성과를 내고 있습니다. </p>
                 </div>
@@ -154,48 +154,31 @@
                 
             </div>
 
-            <!--캘린더 (JS: 10_yes3_main.js가 날짜 칸을 만들고 일정을 보여줌)
-                - 날짜 하나하나가 radio input → 고르면 아래에 그날 일정이 나옴 (보기 전용, 일정 추가·삭제 없음)
-                - 제목(◀ 2026년 10월 ▶)을 누르면 연도(◀ ▶)와 월(1~12월 표)을 고르는 창이 열림-->
-            <aside class="main2_3">
-                <form class="calendar" id="cal_form" autocomplete="off">
-
-                    <div class="cal_head">
-                        <button type="button" class="cal_arrow" id="cal_prev" aria-label="이전 달">◀</button>
-                        <button type="button" class="cal_title" id="cal_title" aria-expanded="false" aria-controls="cal_picker">2026년 10월</button>
-                        <button type="button" class="cal_arrow" id="cal_next" aria-label="다음 달">▶</button>
+            <!--엉뚱한 발명품 캐러셀 (‹ › 버튼, 스크립트는 10_yes3_main.js)
+                - 캐러셀 아래 제목은 왼쪽 "엉뚱한사람들"(.main2_1 h2)과 같은 글꼴·크기·색
+                - 사진 아래 발명품 이름과 짧은 설명 (figure + figcaption, 3주차)-->
+            <aside class="main2_3 invent">
+                <div class="invent_view">
+                    <div class="invent_track" id="invent_track">
+                        <figure class="invent_slide">
+                            <img src="res/invention.jpg" alt="머리카락 거름망 발명품">
+                            <figcaption><strong>머리카락 쏙! 배수구 거름망</strong>둥근 고리가 머리카락을 걸러 줘서 배수구가 막히지 않아요.</figcaption>
+                        </figure>
+                        <figure class="invent_slide">
+                            <img src="res/2026-claw-machine.jpg" alt="음성인식 인형뽑기 기계">
+                            <figcaption><strong>음성인식 인형뽑기</strong>"왼쪽! 오른쪽! 잡아!" 말로 집게를 움직이는 청파제 인형뽑기예요.</figcaption>
+                        </figure>
+                        <figure class="invent_slide">
+                            <img src="res/ungsasong.png" alt="엉사 눈송이">
+                            <figcaption><strong>엉사 눈송이</strong>아이디어 전구를 든 엉뚱한 사람들의 마스코트예요.</figcaption>
+                        </figure>
                     </div>
-
-                    <!--연도 · 월 고르기 (제목 누르면 열림)-->
-                    <fieldset class="cal_picker" id="cal_picker" hidden>
-                        <legend class="cal_sr">연도와 월 선택</legend>
-                        <div class="cal_year">
-                            <button type="button" class="cal_arrow" id="cal_year_prev" aria-label="이전 해">◀</button>
-                            <span id="cal_year_label">2026년</span>
-                            <button type="button" class="cal_arrow" id="cal_year_next" aria-label="다음 해">▶</button>
-                        </div>
-                        <div class="cal_months" id="cal_months"></div>
-                    </fieldset>
-
-                    <div class="cal_week" aria-hidden="true">
-                        <div class="sun">일</div>
-                        <div>월</div>
-                        <div>화</div>
-                        <div>수</div>
-                        <div>목</div>
-                        <div>금</div>
-                        <div class="sat">토</div>
-                    </div>
-
-                    <!--날짜 칸 (radio input + label)은 JS가 채움-->
-                    <div class="cal_days" id="cal_days" role="radiogroup" aria-label="날짜 선택"></div>
-
-                    <!--고른 날짜의 일정 (보기 전용)-->
-                    <div class="cal_detail">
-                        <p class="cal_detail_title" id="cal_detail_title">날짜를 골라주세요</p>
-                        <ul class="cal_events" id="cal_events"></ul>
-                    </div>
-                </form>
+                </div>
+                <div class="carousel-control">
+                    <button type="button" class="control-btn" id="invent_prev" aria-label="이전 발명품">&#8249;</button>
+                    <button type="button" class="control-btn" id="invent_next" aria-label="다음 발명품">&#8250;</button>
+                </div>
+                <h2 class="invent_title">엉뚱한 <span class="ungdoong">발명품</span></h2>
             </aside>
 
         </div>
@@ -231,17 +214,17 @@
         <div class="main3_factors">
             <div class="main3_activities">
                 <ol class="main3_activitylist">
-                    <li><span class="main3_year">2002년</span>여대 최초 발명동아리 엉뚱한사람들 창설</li>
-                    <li><span class="main3_year">2004년</span>전국대학발명동아리 경진대회 금상, 동상</li>
-                    <li><span class="main3_year">2005년</span>전국대학발명동아리 경진대회 은상</li>
-                    <li><span class="main3_year">2006년</span>전국대학발명동아리 경진대회 은상</li>
+                    <li><span class="main3_year">2002년</span>여대 최초 발명동아리 엉뚱한사람들 <span class="award">창설</span></li>
+                    <li><span class="main3_year">2004년</span>전국대학발명동아리 경진대회 <span class="award">금상</span>, <span class="award">동상</span></li>
+                    <li><span class="main3_year">2005년</span>전국대학발명동아리 경진대회 <span class="award">은상</span></li>
+                    <li><span class="main3_year">2006년</span>전국대학발명동아리 경진대회 <span class="award">은상</span></li>
                     <li><span class="main3_year">2010년</span>한강에서 종이배 타기 도전</li>
-                    <li><span class="main3_year">2019년</span>생활발명코리아 한국특허전략개발원장상 수상</li>
-                    <li><span class="main3_year">2023년</span>캠퍼스특허유니버시아드 우수상 수상</li>
-                    <li><span class="main3_year">2024년</span>캠퍼스특허유니버시아드 우수상 수상</li>
-                    <li><span class="main3_year">2024년</span>눈송이 페스티벌 우수상 수상</li>
-                    <li><span class="main3_year">2025년</span>생활발명코리아 한국발명진흥원장상 수상</li>
-                    <li><span class="main3_year">2026년</span>엉뚱한사람들 웹페이지 개설</li>
+                    <li><span class="main3_year">2019년</span>생활발명코리아 <span class="award">한국특허전략개발원장상</span> 수상</li>
+                    <li><span class="main3_year">2023년</span>캠퍼스특허유니버시아드 <span class="award">우수상</span> 수상</li>
+                    <li><span class="main3_year">2024년</span>캠퍼스특허유니버시아드 <span class="award">우수상</span> 수상</li>
+                    <li><span class="main3_year">2024년</span>눈송이 페스티벌 <span class="award">우수상</span> 수상</li>
+                    <li><span class="main3_year">2025년</span>생활발명코리아 <span class="award">한국발명진흥원장상</span> 수상</li>
+                    <li><span class="main3_year">2026년</span>엉뚱한사람들 웹페이지 <span class="award">개설</span></li>
                 </ol>
 
             </div>
@@ -326,6 +309,8 @@
             <div class="ft-item ft-item-bulb">
                 <div class="ft-shadow"></div>
                 <button type="button" id="ft-bulb" class="ft-obj"><img id="ft-bulb-img" src="res/footer-bulb.png" alt="전구"></button>
+                <!-- 전구를 누르면(:focus) 말풍선, 다른 곳을 누르면 닫힘 (common.css "전구 말풍선") -->
+                <p class="ft-bubble">박세은 · 강채린 · 김서진 제작</p>
             </div>
             <div class="ft-item ft-item-rocket">
                 <div class="ft-shadow"></div>
