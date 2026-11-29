@@ -248,8 +248,6 @@
         (function () {
             var $ = function (id) { return document.getElementById(id); };
 
-            /* ================= 권한 (10_yes3_auth.js의 getRole) ================= */
-            // 조 배정표 이름 편집 · 체크 초기화 · 학기 전환은 회장·동방장만
             var role = getRole();
             var isManager = role === 'president' || role === 'dbmanager';
 
@@ -393,7 +391,7 @@
             });
             renderCalendar();
 
-            /* ================= 학기 전환 버튼 (회장·동방장만 보임) ================= */
+            /* 학기 전환 버튼 */
             var semBtn = $('sem-toggle');
             function updateSemBtn() {
                 var other = semester === '2026-2' ? '2027-1' : '2026-2';
@@ -412,7 +410,7 @@
                 });
             }
 
-            /* ================= 조 배정표 이름 (회장·동방장만 편집) ================= */
+            /* 조 배정표 이름 편집 */
             // 저장 형식: { 'g1_sweep': '강ㅇㅇ', ... } (같은 줄 체크박스 id를 키로 씀)
             // 일정표(캘린더)와는 상관없음
             var NAMES_KEY = 'cleanup_names';
@@ -440,7 +438,7 @@
                 })(nameCells[r]);
             }
 
-            /* ================= 체크 상태 저장 + 체크 초기화 ================= */
+            /* 체크 상태 저장 + 체크 초기화 */
             // 체크 상태는 모든 회원이 바꿀 수 있고 새로고침해도 유지
             var CHECKS_KEY = 'cleanup_checks';
             var checkForm = $('check-form');
@@ -466,14 +464,12 @@
                 });
             }
 
-            /* ================= 응원 댓글 ================= */
+            /* 응원 댓글 */
             var comments = [
                 { name: '엉덩이사랑해', text: '엉사 2행시 해볼게요. 엉 엉덩이 사 사랑해', likes: 3, liked: false },
                 { name: '엉길동', text: '엉에 번쩍 뚱에 번쩍', likes: 1, liked: false }
             ];
 
-            // 댓글 추가·삭제 결과는 localStorage에 저장 (처음엔 위 기본 댓글)
-            // 하트는 저장하지 않음: 내가 누른 하트(liked)는 빼고 원래 개수만 저장
             var COMMENTS_KEY = 'cleanup_comments';
             var savedComments = JSON.parse(localStorage.getItem(COMMENTS_KEY));
             if (savedComments) {
@@ -506,7 +502,6 @@
             '</div>' +
             '<button type="button" class="c-heart' + (c.liked ? ' on' : '') + '" data-i="' + i + '">' +
                 '<img src="' + (c.liked ? 'res/filledheart.png' : 'res/heart.svg') + '" alt="좋아요"> <b>' + c.likes + '</b></button>' +
-            // 삭제 버튼: 회장·동방장에게만, 항목 맨 끝
             (isManager ? '<button type="button" class="c-del" data-i="' + i + '">삭제</button>' : '') +
         '</li>';
     }).join('');
