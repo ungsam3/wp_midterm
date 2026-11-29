@@ -5,7 +5,7 @@
 
    순서: footer 로켓 클릭 → [이륙] 위로 날아가 사라짐 → 화면을 맨 위로 올림
          → [착륙] 판넬 위에서 쿵 내려앉음
-         착륙한 것을 클릭 → 아래로 날아가 사라짐 → 화면을 맨 아래(footer)로 내림 → footer 자리에 쿵 (이륙의 반대) */
+         착륙한 것을 클릭 → 제자리에서 쏙 사라짐 → 화면을 맨 아래(footer)로 내림 → footer 자리에 쏙 나타나 쿵 */
 
 // 날아갈 발명품 목록 (10주차: 객체 배열)
 //  btnId: footer 버튼 id, img: 그림 파일, type: 착륙 모양 class 이름
@@ -62,12 +62,12 @@ function setupFlyer(flyer) {
         }, 2400);
     });
 
-    // 착륙한 것을 누르면 이륙의 반대: 아래로 날아가 사라짐 → 화면이 footer까지 내려감 → footer 자리에 착륙
+    // 착륙한 것을 누르면: 제자리에서 사라짐 → 화면이 footer까지 내려감 → footer 자리에 다시 나타남
     landed.addEventListener("click", () => {
         if (isFlying) return;
         isFlying = true;
 
-        // 1) 판넬 위에서 아래로 쓩 (CSS 애니메이션 ft-leave)
+        // 1) 판넬 위에서 살짝 뛰었다가 쏙 사라짐 (CSS 애니메이션 ft-leave)
         landed.setAttribute("class", "rocket-landed " + flyer.type + " landing leaving");
 
         // 2) 0.7초 뒤 판넬 위 버튼은 숨기고, 화면을 맨 아래(footer)까지 부드럽게 내림
@@ -77,12 +77,12 @@ function setupFlyer(flyer) {
             window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
         }, 700);
 
-        // 3) 1.5초 뒤 footer 자리에 위에서 내려와 착륙 (CSS 애니메이션 ft-return)
+        // 3) 1.5초 뒤 footer 자리에 쏙 나타나 쿵 (CSS 애니메이션 ft-return)
         setTimeout(() => {
             footerBtn.setAttribute("class", "ft-obj returning");
         }, 1500);
 
-        // 4) 착륙(0.8초)이 끝나면 원래 상태로 정리하고 다시 누를 수 있게
+        // 4) 나타나기(0.6초)가 끝나면 원래 상태로 정리하고 다시 누를 수 있게
         setTimeout(() => {
             footerBtn.setAttribute("class", "ft-obj");
             isFlying = false;

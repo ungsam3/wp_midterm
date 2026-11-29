@@ -424,23 +424,25 @@ body {
 .rocket-landed:hover img { transform: translateY(-4px); }   /* footer 발명품처럼 살짝 떠오름 */
 
 /* 자리와 크기: 판넬 오른쪽 위에 로켓, 그 왼쪽에 로봇
+   크기는 footer와 똑같이 (footer .ft-item-rocket 110px, .ft-item-robot 130px) → 올라가도 작아지지 않음
    그림 아래쪽 빈 공간만큼 내려서 바닥이 판넬 테두리에 닿게 (로켓은 아래 약 18%가 불꽃 자리, 로봇은 약 3%) */
-.lander-rocket { right: 70px;  width: 90px; transform: translateY(18%); }
-.lander-robot  { right: 184px; width: 80px; transform: translateY(3%); }
+.lander-rocket { right: 70px;  width: 110px; transform: translateY(18%); }
+.lander-robot  { right: 194px; width: 130px; transform: translateY(3%); }   /* 로켓 오른쪽 70 + 폭 110 + 간격 14 */
 
 /* 교육자료·비품은 판넬 위 오른쪽에 검색창이 있어서, 제목과 검색창 사이 빈 곳으로 */
 #panel-learning > .lander-robot  { right: auto; left: 240px; }
-#panel-learning > .lander-rocket { right: auto; left: 344px; }
+#panel-learning > .lander-rocket { right: auto; left: 384px; }   /* 로봇 240 + 130 + 간격 14 */
 #panel-supplies > .lander-robot  { right: auto; left: 320px; }
-#panel-supplies > .lander-rocket { right: auto; left: 424px; }
+#panel-supplies > .lander-rocket { right: auto; left: 464px; }
 
 /* 화면이 좁으면(반 화면 등) 검색창이 왼쪽으로 와서 위 자리와 겹침
-   → 로켓·로봇은 판넬 오른쪽 끝으로 보내고, 제목·검색창 줄 오른쪽에 그만큼(210px) 자리를 비워 둠
-   (.board-head:has(.search_dbeq) = 검색창이 있는 교육자료·비품 페이지의 제목 줄만) */
-@media (max-width: 1150px) {
-  .board-head:has(.search_dbeq) { padding-right: 210px; }
+   → 로켓·로봇은 판넬 오른쪽 끝으로 보내고, 제목·검색창 줄 오른쪽에 그만큼(270px) 자리를 비워 둠
+   (.board-head:has(.search_dbeq) = 검색창이 있는 교육자료·비품 페이지의 제목 줄만)
+   기준 1300px: 판넬 폭(화면 88%)에서 검색창 580px를 뺀 자리가 로켓 오른쪽 끝(약 574px)보다 좁아지는 폭 */
+@media (max-width: 1300px) {
+  .board-head:has(.search_dbeq) { padding-right: 270px; }
   #panel-learning > .lander-robot,
-  #panel-supplies > .lander-robot  { left: auto; right: 104px; }
+  #panel-supplies > .lander-robot  { left: auto; right: 124px; }   /* 로켓 폭 110 + 간격 14 */
   #panel-learning > .lander-rocket,
   #panel-supplies > .lander-rocket { left: auto; right: 0; }
 }
@@ -456,25 +458,28 @@ body {
   100% { transform: translateY(0) scale(1, 1); }
 }
 
-/* [되돌아가기 1] 판넬 위 로켓·로봇에 .leaving → 살짝 뛰었다가 아래로 쓩 사라짐 */
+/* [되돌아가기 1] 판넬 위 로켓·로봇에 .leaving → 제자리에서 살짝 뛰었다가 작아지며 사라짐
+   (예전엔 페이지 아래로 떨어졌는데, 그러면 아래쪽 판넬들 뒤로 지나가는 게 보여서 내려가는 과정은 안 보이게) */
 .rocket-landed.leaving img {
-  animation: ft-leave 0.7s cubic-bezier(.5, 0, .9, .4) forwards;
+  animation: ft-leave 0.7s ease-in forwards;
+  transform-origin: bottom center;
 }
 @keyframes ft-leave {
-  0%   { transform: translateY(0); }
-  20%  { transform: translateY(-14px); }   /* 살짝 뛰어오르고 */
-  100% { transform: translateY(100vh); }   /* 아래로 쓩 */
+  0%   { transform: translateY(0); opacity: 1; }
+  30%  { transform: translateY(-16px); opacity: 1; }              /* 살짝 뛰어오르고 */
+  100% { transform: translateY(-16px) scale(0.2); opacity: 0; }   /* 그 자리에서 쏙 사라짐 */
 }
 
-/* [되돌아가기 2] footer 버튼에 .returning → 위에서 내려와 원래 자리에 쿵 */
+/* [되돌아가기 2] footer 버튼에 .returning → 원래 자리에서 쏙 나타나 쿵
+   (위에서 길게 내려오면 footer 윗변에서 잘려 뒤에서 나오는 것처럼 보여서, 짧게 나타나기만) */
 .ft-obj.returning {
-  animation: ft-return 0.8s ease-out;
+  animation: ft-return 0.6s ease-out;
   transform-origin: bottom center;
 }
 @keyframes ft-return {
-  0%   { transform: translateY(-600px); }
-  75%  { transform: translateY(8px) scale(1.1, 0.88); }   /* 쿵 */
-  100% { transform: translateY(0) scale(1, 1); }
+  0%   { transform: translateY(-16px) scale(0.2); opacity: 0; }
+  60%  { transform: translateY(4px) scale(1.08, 0.9); opacity: 1; }   /* 쿵 */
+  100% { transform: translateY(0) scale(1, 1); opacity: 1; }
 }
 
 /* 움직임 줄이기 설정이면 애니메이션 없이 바로 사라지고 바로 앉음 */

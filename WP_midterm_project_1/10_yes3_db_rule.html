@@ -211,7 +211,7 @@
 
             // 댓글 목록 다시 그리기
             function renderReports() {
-                $('report-count').textContent = reports.length;
+                $('report-count').innerText = reports.length;      // 11주차: innerText
                 listEl.innerHTML = reports.map(function (r, i) {
                     return '<li>' +
                         '<span class="c-profile">' + esc(r.name.charAt(0)) + '</span>' +
@@ -219,29 +219,40 @@
                             '<div class="who">' + esc(r.name) + '</div>' +
                             '<div class="txt">' + esc(r.text) + '</div>' +
                         '</div>' +
-                        '<button type="button" class="c-heart' + (r.liked ? ' on' : '') + '" data-i="' + i + '">' +
+                        '<button type="button" class="c-heart' + (r.liked ? ' on' : '') + '" data-act="heart" data-i="' + i + '">' +
                             '<img src="' + (r.liked ? 'res/filledheart.png' : 'res/heart.svg') + '" alt="좋아요"> <b>' + r.likes + '</b></button>' +
                         // 삭제 버튼: 회장·동방장에게만, 항목 맨 끝
-                        (isManager ? '<button type="button" class="c-del" data-i="' + i + '">삭제</button>' : '') +
+                        (isManager ? '<button type="button" class="c-del" data-act="del" data-i="' + i + '">삭제</button>' : '') +
                     '</li>';
                 }).join('');
             }
 
+            // 누른 곳에서 부모로 올라가며 data-act가 있는 버튼을 찾음
+            // (하트 버튼 안의 그림·숫자를 눌러도 e.target은 그 그림·숫자라서 버튼까지 올라가야 함)
+            // 12주차: e.target / 11주차: parentElement, getAttribute
+            function findButton(el, act) {
+                while (el && el !== listEl) {
+                    if (el.getAttribute('data-act') === act) return el;
+                    el = el.parentElement;
+                }
+                return null;
+            }
+
             // 고발 삭제 (회장·동방장만)
             listEl.addEventListener('click', function (e) {
-                var del = e.target.closest('.c-del');
+                var del = findButton(e.target, 'del');
                 if (!del || !isManager) return;
                 if (!confirm('이 댓글을 삭제할까요?')) return;
-                reports.splice(Number(del.getAttribute('data-i')), 1);
+                reports.splice(parseInt(del.getAttribute('data-i')), 1);
                 saveReports();
                 renderReports();
             });
 
             // 하트 토글 (목록에 이벤트 하나만 걸고, 누른 버튼의 data-i로 몇 번째 댓글인지 찾음)
             listEl.addEventListener('click', function (e) {
-                var btn = e.target.closest('.c-heart');
+                var btn = findButton(e.target, 'heart');
                 if (!btn) return;
-                var r = reports[Number(btn.getAttribute('data-i'))];
+                var r = reports[parseInt(btn.getAttribute('data-i'))];   // 10주차: parseInt
                 r.liked = !r.liked;
                 r.likes += r.liked ? 1 : -1;
                 renderReports();
