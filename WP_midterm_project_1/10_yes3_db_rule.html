@@ -13,7 +13,6 @@
         <script>checkLogin();</script>
     </head>
     <body>
-        <!--nav 뒤 반투명 blur 칸 (스타일: 10_yes3_common.css .nav_bg)-->
         <div class="nav_bg" aria-hidden="true"></div>
         <nav class="main_nav">
             <div class="item"><div class="main_logobox"><a href="10_yes3_index.html"><img id="logo_position" src="./res/logo_white.png" alt="엉뚱로고"></a></div></div>
@@ -183,12 +182,11 @@
                 { name: '익명', text: '컵라면 국물 그대로 두고 간 분 자수하세요 🍜', likes: 2, liked: false }
             ];
 
-            // 권한: 삭제 버튼은 회장·동방장만 (10_yes3_auth.js의 getRole, 청소담당 응원 댓글과 같음)
+            // 권한: 삭제 버튼은 회장·동방장만
             var role = getRole();
             var isManager = role === 'president' || role === 'dbmanager';
 
-            // 고발 추가·삭제 결과는 localStorage에 저장 (처음엔 위 기본 댓글)
-            // 하트는 저장하지 않음: 내가 누른 하트(liked)는 빼고 원래 개수만 저장
+            // 고발 추가/삭제 결과 localStorage에 저장
             var REPORTS_KEY = 'rule_reports';
             var savedReports = JSON.parse(localStorage.getItem(REPORTS_KEY));
             if (savedReports) {

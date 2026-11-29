@@ -1,11 +1,4 @@
-/* 컴포넌트 */
-/* -----------------
-    [1] 로그인 페이지
-    [2] 회원가입 페이지
-    (비품 / 교육자료 페이지와 같은 디자인으로 통일)
-    ----------------- */
-
-/* ===== 공통 변수 (learning / 비품 페이지와 동일) ===== */
+/* 공통 변수 (교육자료,비품 페이지에서 가져옵) */
 :root {
   --navy: #060B1E;
   --panel: #101734;
@@ -18,16 +11,15 @@
   --muted: #A9B0C8;
 }
 
-/* ===== 상단 배너 =====
-   바탕색·배경 사진은 10_yes3_common.css에서 공통 관리, 여기서는 높이만 */
+/* 상단 배경 높이 조정용 */
 .dbeq_1 {
-  height: 45vh;                /* 교육자료 페이지(.learning_1)와 같은 높이 */
+  height: 45vh;
   box-sizing: border-box;
-  padding-top: 12vh;           /* 고정 네비게이션(12vh) 아래 영역의 가운데에 문구 */
+  padding-top: 12vh;
   justify-content: center;
 }
 
-/* ===== 배경 사진 가운데 문구 (로그인 / 회원가입 페이지) ===== */
+/* 배경 사진 가운데 문구 */
 .login-header {
   display: flex;
   flex-direction: column;
@@ -38,7 +30,7 @@
 .login-header .item {
   margin: 0;
   color: var(--text);
-  font-family: "Jua", sans-serif;   /* 문구 전체 Jua */
+  font-family: "Jua", sans-serif;
   font-size: 80px;
   line-height: 1.2;
   white-space: nowrap;         /* 줄바꿈 없음 */
@@ -61,17 +53,15 @@
   font-weight: 400;
 }
 
-/* ===== 본문 ===== */
 article {
   padding-top: 0;
 }
 
-/* ===== 페이지 제목 (비품 페이지 제목과 같은 스타일, 조금 더 크게) ===== */
-/* 폭을 판넬 두 개 폭(520 + 64 + 520)과 맞춰서 왼쪽 판넬 왼쪽 끝에 제목이 오도록 */
+/* 페이지 제목 */
 .board-head {
   width: 88%;
   max-width: 1104px;
-  margin: 48px auto 0;         /* 교육자료 페이지와 같은 간격 */
+  margin: 48px auto 0;
   box-sizing: border-box;
 }
 .board-head h1 {
@@ -94,24 +84,24 @@ article {
   background: linear-gradient(90deg, var(--orange), var(--yellow));
 }
 
-/* 판넬 두 개를 화면 중앙선 기준 왼쪽 / 오른쪽에 나란히 배치 */
+/* 박스 두 개 배치 */
 .login_article {
   display: flex;
   justify-content: center;
-  align-items: stretch;        /* 오른쪽 빈 판넬이 왼쪽 판넬과 같은 높이 */
-  gap: 64px;                   /* 왼쪽 칸 ↔ 오른쪽 문구 간격 */
+  align-items: stretch;
+  gap: 64px;
   width: 88%;
   max-width: 1180px;
   margin: 24px auto 80px;
   box-sizing: border-box;
 }
 
-/* ===== 로그인 / 회원가입 판넬 (오른쪽 빈 판넬도 같은 스타일) ===== */
+/* 로그인/회원가입 박스 */
 .login_article .signinup_item {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1 1 0;                 /* 두 판넬 폭을 똑같이 → 왼쪽 판넬이 중앙선 왼편에 고정 */
+  flex: 1 1 0;
   min-width: 0;
   max-width: 520px;
   box-sizing: border-box;
@@ -128,7 +118,7 @@ article {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* 판넬 맨 위 포인트 선 (제목 밑줄과 같은 그라데이션) */
+/* 박스 맨 위 포인트 선 */
 .login_article .signinup_item::before {
   content: "";
   display: block;
@@ -139,21 +129,21 @@ article {
   background: linear-gradient(90deg, var(--orange), var(--yellow));
 }
 
-/* 오른쪽은 칸 모양 없이 문구 + 버튼만 (배경·테두리·그림자 제거) */
+
 .login_article .signinup_side {
-  position: relative;          /* 버튼 아래 링크 위치 기준 */
-  align-items: center;         /* YES 버튼 가로 가운데 */
-  justify-content: center;     /* YES 버튼 세로 가운데 = 왼쪽 칸 높이의 중앙 */
+  position: relative;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: none;
   background: none;
   box-shadow: none;
 }
+
 .login_article .signinup_side::before {
-  display: none;               /* 막대 자리도 없애서 정확히 가운데 */
+  display: none;
 }
 
-/* 표 구조는 그대로 두고, 한 줄씩 쌓이는 폼처럼 보이게 */
 .login_article .sign_table,
 .login_article .sign_table tbody,
 .login_article .sign_table tr,
@@ -172,7 +162,7 @@ article {
   margin-bottom: 18px;
 }
 
-/* 항목 이름 (학번, 비밀번호 ...) */
+/* 항목 이름 */
 .login_article .sign_table td.dongle-regular {
   margin-bottom: 8px;
   font-family: "Jua", sans-serif;
@@ -205,7 +195,7 @@ article {
   box-shadow: 0 0 0 3px rgba(47, 155, 255, 0.25);
 }
 
-/* 초기화 버튼 (보기 / 취소 버튼과 같은 회색 알약) */
+/* 초기화 버튼 */
 #td_reset {
   margin-top: 12px;
   text-align: right !important;
@@ -227,11 +217,10 @@ article {
   color: var(--yellow);
 }
 
-/* 로그인 / 회원가입 버튼 (오른쪽 위쪽, 검색 버튼처럼 아래 음영만) */
+/* 로그인/회원가입 버튼 */
 .login_article input[type="submit"] {
-  /* 비율(130 : 54) 그대로 1.5배 */
   width: 195px;
-  max-width: 100%;             /* 좁은 화면에서 칸 밖으로 안 넘치게 */
+  max-width: 100%;
   height: 81px;
   border: none;
   border-radius: 999px;
@@ -247,11 +236,10 @@ article {
   background: #ff9a1f;
 }
 
-/* 버튼 아래 회원가입 링크 (연하고 작게) */
+/* 회원가입 바로가기 링크 */
 .signinup_side .side-link {
-  /* 버튼이 정확히 가운데 있도록 링크는 흐름에서 빼서 버튼 바로 아래에 */
   position: absolute;
-  top: calc(50% + 40px + 18px); /* 가운데 + 버튼 높이 절반(81/2) + 간격 */
+  top: calc(50% + 40px + 18px);
   font-family: "Jua", sans-serif;
   font-size: 14px;
   color: var(--muted);
@@ -263,22 +251,6 @@ article {
   color: var(--yellow);
   opacity: 1;
   text-decoration: underline;
-}
-
-/* ===== 반응형 ===== */
-@media (max-width: 900px) {
-  /* 좁은 화면에서는 위아래로 쌓기 */
-  .login_article {
-    flex-direction: column;
-    align-items: center;
-  }
-  .login_article .signinup_item { width: 100%; flex: none; }
-  .login_article .signinup_side { min-height: 240px; }
-  .board-head { max-width: 520px; }   /* 쌓인 판넬 왼쪽 끝에 맞춤 */
-}
-@media (max-width: 720px) {
-  .login_article .signinup_item { padding: 28px 22px; }
-  .login-header .item { font-size: 26px; }   /* 한 줄 유지되게 더 작게 */
 }
 
 /*커서*/
