@@ -905,7 +905,8 @@ article > .wrap {
 /* [3-1] 상단 배너 (learning_1과 동일) */
 .cleanup_1 {
   position: relative;
-  background-image: url("res/sub_image.jpg");
+  /* 사진 아래쪽이 남색 body로 서서히 이어지게 (사진 끝이 줄처럼 보이지 않게) */
+  background-image: linear-gradient(to bottom, rgba(6, 11, 30, 0) 20%, #060B1E 100%), url("res/sub_image.jpg");
   background-attachment: scroll;
   background-position: center;
   background-size: cover;

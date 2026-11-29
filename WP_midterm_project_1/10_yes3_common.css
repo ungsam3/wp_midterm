@@ -42,7 +42,8 @@ body {
     position: relative;
     top: 0;
     left: 0;
-    background-image: url("res/sub_image.jpg");
+    /* 사진 아래쪽이 남색 body로 서서히 이어지게 (사진 끝이 줄처럼 보이지 않게) */
+    background-image: linear-gradient(to bottom, rgba(6, 11, 30, 0) 20%, #060B1E 100%), url("res/sub_image.jpg");
     background-attachment: scroll;
     background-position: center;
     background-size: cover;
@@ -60,7 +61,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;                   /* 100vw는 스크롤바 폭까지 포함해서 오른쪽이 넘침 → fixed 요소는 100%가 스크롤바 뺀 화면 폭 */
     height: 12vh;
     flex-direction: row;
     justify-content: flex-end;
@@ -73,7 +74,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;                   /* 100vw는 스크롤바 폭까지 포함해서 오른쪽이 넘침 → fixed 요소는 100%가 스크롤바 뺀 화면 폭 */
     height: 12vh;                  /* .main_nav와 같은 높이 */
     background: rgba(4, 8, 22, 0.45);   /* 검은색에 사이트 남색(#060B1E) 빛이 살짝 돌게 */
     backdrop-filter: blur(10px);
@@ -324,10 +325,12 @@ body {
 }
 .ft-cols {
     display: flex;
-    gap: 48px;
+    flex-wrap: wrap;               /* 6주차 flex: 화면이 좁아서 칸이 최소 폭보다 작아지면 다음 줄로 내려감 (글씨 겹침 방지) */
+    gap: 40px 48px;                /* 줄 사이 40px, 칸 사이 48px */
 }
-.ft-brand { flex: 1.5; }
-.ft-col   { flex: 1; }
+/* flex: 늘어나는 비율 / 줄어드는 비율 / 최소로 필요한 기본 폭 */
+.ft-brand { flex: 1.5 1 260px; }
+.ft-col   { flex: 1 1 160px; }
 .ft-logo {
     margin: 0 0 12px;
     font-family: "Dongle", sans-serif;
@@ -377,7 +380,7 @@ body {
     width: 5.5em;
     color: #8a94a3;
 }
-.ft-col:has(.ft-sep) { flex: 1.4; }   /* NAVIGATE 칸: 링크가 한 줄에 들어가도록 조금 넓게 */
+.ft-col:has(.ft-sep) { flex: 1.4 1 330px; }   /* NAVIGATE 칸: 분류 | 링크 | 링크 | 링크 한 줄이 약 320px라 그보다 좁아지지 않게 */
 .ft-col p:has(.ft-sep) {      /* NAVIGATE: 분류 | 링크 | 구분선 | 링크 ... 를 고정 열로 맞춤 */
     display: grid;
     grid-template-columns: 5.5em 1.2em 4em 1.2em 4em 1.2em auto;
@@ -392,6 +395,8 @@ body {
 }
 .ft-bottom {
     display: flex;
+    flex-wrap: wrap;               /* 좁으면 두 문장이 위아래로 */
+    gap: 6px 24px;
     justify-content: space-between;
     margin-top: 40px;
     padding-top: 18px;
@@ -446,6 +451,17 @@ body {
 #panel-learning > .lander-rocket { right: auto; left: 344px; }
 #panel-supplies > .lander-robot  { right: auto; left: 320px; }
 #panel-supplies > .lander-rocket { right: auto; left: 424px; }
+
+/* 화면이 좁으면(반 화면 등) 검색창이 왼쪽으로 와서 위 자리와 겹침
+   → 로켓·로봇은 판넬 오른쪽 끝으로 보내고, 제목·검색창 줄 오른쪽에 그만큼(210px) 자리를 비워 둠
+   (.board-head:has(.search_dbeq) = 검색창이 있는 교육자료·비품 페이지의 제목 줄만) */
+@media (max-width: 1150px) {
+  .board-head:has(.search_dbeq) { padding-right: 210px; }
+  #panel-learning > .lander-robot,
+  #panel-supplies > .lander-robot  { left: auto; right: 104px; }
+  #panel-learning > .lander-rocket,
+  #panel-supplies > .lander-rocket { left: auto; right: 0; }
+}
 
 /* 위에서 내려와 쿵 착륙하고 살짝 찌그러졌다 펴짐 */
 .rocket-landed.landing img {
