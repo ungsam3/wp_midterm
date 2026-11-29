@@ -171,20 +171,18 @@
         </footer>
         <script>renderNav();</script>
         <!-- 고발 댓글: 청소담당 페이지 "응원 댓글"과 같은 방식으로 데이터 처리
-             (댓글 배열 → innerHTML로 목록 다시 그리기, 하트는 목록 하나에 이벤트를 걸고 data-i로 찾기,
-              추가·삭제 결과는 localStorage 'rule_reports'에 저장, 하트는 저장 안 함,
-              삭제 버튼은 회장·동방장에게만 보임) -->
+            (댓글 배열 → innerHTML로 목록 다시 그리기, 하트는 목록 하나에 이벤트를 걸고 data-i로 찾기,
+            추가·삭제 결과는 localStorage 'rule_reports'에 저장, 하트는 저장 안 함,
+            삭제 버튼은 회장·동방장에게만 보임) -->
         <script>
         (function () {
             var $ = function (id) { return document.getElementById(id); };
-
-            /* ================= 고발 댓글 ================= */
             var reports = [
-                { name: '정의의 엉사', text: '에어컨 켜놓고 나간 사람 찾습니다... 전기세 누가 내요', likes: 4, liked: false },
+                { name: '정의의 엉사', text: '누가 납땜기 플러그 안 뽑고 갔냐', likes: 4, liked: false },
+                { name: '불의의 엉사', text: '스미마셍..', likes: 1, liked: false },
                 { name: '익명', text: '컵라면 국물 그대로 두고 간 분 자수하세요 🍜', likes: 2, liked: false }
             ];
 
-            // 권한: 삭제 버튼은 회장·동방장만
             var role = getRole();
             var isManager = role === 'president' || role === 'dbmanager';
 
