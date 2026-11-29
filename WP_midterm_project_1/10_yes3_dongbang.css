@@ -1,13 +1,3 @@
-/* 컴포넌트 */
-/* ----------------------
-[1] 비품 페이지
-[2] 이용규칙 페이지
-[3] 청소담당 페이지
-------------------------- */
-
-/* [1] 비품 페이지 */
-
-/* ===== 공통 변수 (learning 페이지와 동일) ===== */
 :root {
   --navy: #060B1E;
   --panel: #101734;
@@ -19,23 +9,20 @@
   --text: #F5F3EE;
   --muted: #A9B0C8;
 
-  --page-w: 1400px;     /* 제목·판넬·보드가 놓이는 전체 폭 (1560 → 1400) */
-  --page-side: 88%;     /* 화면 대비 폭 (94% → 88%, 양옆 여백 증가) */
-  --board-w: 240px;     /* 대여 현황 보드 폭 */
+  --page-w: 1400px;    
+  --page-side: 88%;     
+  --board-w: 240px;    
 }
 
-/* ===== 상단 배너 ===== */
-/* 배경 사진·남색 body는 10_yes3_common.css, 높이만 여기서 */
 .dbeq_1 {
   height: 150px;
 }
 
-/* ===== 제목 + 검색창 한 줄 ===== */
 .board-head {
   width: var(--page-side);
   max-width: var(--page-w);
   margin: 28px auto 0;
-  padding: 0;                       /* 검색창이 교육자료 페이지와 같은 위치(오른쪽 끝) */
+  padding: 0;                       
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
@@ -63,7 +50,6 @@
   background: linear-gradient(90deg, var(--orange), var(--yellow));
 }
 
-/* ===== 검색창 (판넬 밖, 배경 스타일에 맞춤) ===== */
 .search_dbeq {
   display: flex;
   flex-direction: row;
@@ -74,7 +60,6 @@
   margin-bottom: 4px;
 }
 
-/* 교육자료의 분류 선택 상자(.search_sel)와 같은 크기의 보이지 않는 빈자리 */
 .search_spacer {
   flex: none;
   height: 56px;
@@ -132,7 +117,6 @@
   display: block;
 }
 
-/* ===== 본문 레이아웃: 판넬(왼쪽) + 보드(오른쪽 끝) ===== */
 article {
   padding-top: 25px;
 }
@@ -147,7 +131,6 @@ article > .wrap {
   box-sizing: border-box;
 }
 
-/* ===== 비품 큰 판넬 ===== */
 #panel-supplies {
   flex: 1 1 0;
   min-width: 0;
@@ -167,12 +150,11 @@ article > .wrap {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* ===== 상단: 비품 추가하기 (교육자료의 '자료 작성하기'와 동일) ===== */
 .supply-toolbar {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 32px;       /* 비품 카드와의 간격 */
+  margin-bottom: 32px;       
 }
 .add-btn {
   flex: none;
@@ -203,7 +185,6 @@ article > .wrap {
   object-fit: contain;
 }
 
-/* ===== 필터 버튼 ===== */
 .filter-buttons {
   flex: 1;
   min-width: 0;
@@ -211,7 +192,7 @@ article > .wrap {
   flex-direction: row;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 4px 0;            /* 첫 줄 높이를 추가 버튼(50px)과 맞춤 */
+  padding: 4px 0;            
 }
 
 .filter-btn {
@@ -237,7 +218,6 @@ article > .wrap {
   box-shadow: 0 6px 18px rgba(255, 138, 0, 0.35);
 }
 
-/* ===== 카드 영역: 한 줄에 5개 ===== */
 .supply-group {
   padding: 0;
   margin: 0;
@@ -255,7 +235,6 @@ article > .wrap {
   list-style: none;
 }
 
-/* ===== 품목 카드 ===== */
 .supply-grid .supply-item {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--line);
@@ -278,7 +257,6 @@ article > .wrap {
   box-shadow: 0 12px 28px rgba(255, 138, 0, 0.25);
 }
 
-/* 썸네일 */
 .thumb {
   position: relative;
   width: 100%;
@@ -295,7 +273,6 @@ article > .wrap {
 }
 .supply-item:hover .thumb img { transform: scale(1.1); }
 
-/* 부족 배지 (low 클래스가 있을 때만 표시) */
 .thumb .badge {
   position: absolute;
   top: 8px;
@@ -320,7 +297,6 @@ article > .wrap {
   font-style: normal;
 }
 
-/* ===== 페이지 이동 (learning과 동일) ===== */
 .pager {
   display: flex;
   justify-content: center;
@@ -363,7 +339,6 @@ article > .wrap {
   margin: 0 8px 0 4px;
 }
 
-/* ===== 대여 현황 보드 (aside) ===== */
 .rental-board {
   flex: 0 0 var(--board-w);
   margin: 0;
@@ -423,7 +398,7 @@ article > .wrap {
 .rental-list li:last-child { border-bottom: none; }
 .rental-list li:hover { background: rgba(255, 255, 255, 0.05); }
 
-/* 대여자 칩 */
+
 .rental-list .who {
   padding: 2px 14px;
   border-radius: 999px;
@@ -435,7 +410,7 @@ article > .wrap {
   font-weight: 400;
 }
 
-/* ===== 반응형 ===== */
+
 @media (max-width: 1100px) {
   article > .wrap {
     flex-direction: column;
@@ -462,7 +437,6 @@ article > .wrap {
   .supply-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ===== 비품 상세 팝업 ===== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -550,7 +524,6 @@ article > .wrap {
   color: var(--yellow);
 }
 
-/* 스크롤되는 부분 */
 .modal-body {
   flex: 1;
   min-height: 0;
@@ -590,7 +563,7 @@ article > .wrap {
 .modal-history li {
   display: flex;
   justify-content: space-between;
-  align-items: center;       /* 이름을 날짜(1~2줄)의 세로 중앙에 맞춤 */
+  align-items: center;      
   gap: 12px;
   line-height: 1.7;
   padding: 12px 6px;
@@ -620,13 +593,10 @@ article > .wrap {
   box-shadow: 0 12px 28px rgba(255, 138, 0, 0.5);
 }
 
-/* ===== 비품 추가 (회장·동방장만) =====
-   상세 팝업과 같은 창에서 칸을 바로 편집(contenteditable). 스크립트는 비품 페이지 맨 아래 9번 */
 .add-btn[hidden],
 .modal-cat-row[hidden],
-.modal [hidden] { display: none; }   /* display 지정이 hidden 속성을 덮지 않게 */
+.modal [hidden] { display: none; }  
 
-/* 편집할 수 있는 칸: 점선 테두리, 누르면 파란 테두리 */
 .modal.add-mode [contenteditable="true"] {
   outline: 1.5px dashed rgba(255, 255, 255, 0.3);
   outline-offset: 3px;
@@ -642,13 +612,12 @@ article > .wrap {
   margin: 0 4px;
   text-align: center;
 }
-/* 빈 칸 안내 문구 (data-placeholder) */
+
 .modal.add-mode [data-placeholder]:empty::before {
   content: attr(data-placeholder);
   color: rgba(255, 255, 255, 0.35);
 }
 
-/* 분류 고르기 (추가 모드에서만) */
 .modal-cat-row {
   margin: 8px 0 0;
   font-family: "Jua", sans-serif;
@@ -667,8 +636,6 @@ article > .wrap {
 }
 
 
-/* [1-2] 이용규칙 판넬 (비품·교육자료·청소담당과 같은 판넬 디자인)
-   모두 .rule2 안에서만 적용됨. 위쪽 사진 배너(.dbeq_1)는 10_yes3_common.css */
 .rule2,
 .rule2 button,
 .rule2 input {
@@ -676,7 +643,6 @@ article > .wrap {
   font-weight: 400;
 }
 
-/* 제목: [1]의 board-head는 오른쪽 보드 자리를 비워두므로 여기선 0으로 */
 .rule2 .board-head { padding: 0; }
 
 .rule2 > .wrap {
@@ -684,7 +650,6 @@ article > .wrap {
   align-items: stretch;
 }
 
-/* 큰 판넬 (#panel-supplies와 같은 스타일) */
 .rule2 .r-panel {
   box-sizing: border-box;
   padding: 36px 40px 40px;
@@ -701,7 +666,6 @@ article > .wrap {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* 판넬 안 구역 제목: 왼쪽 정렬, 아래 파란 줄이 교육자료 목록 윗줄 역할 */
 .rule2 .r-sec h2 {
   margin: 0;
   padding-bottom: 14px;
@@ -712,7 +676,6 @@ article > .wrap {
   border-bottom: 2px solid var(--blue);
 }
 
-/* 안내 문구 (왼쪽 정렬) */
 .rule2 .r-note {
   margin: 0;
   padding: 16px 22px;
@@ -724,7 +687,6 @@ article > .wrap {
   text-align: left;
 }
 
-/* 안내 문구 끝 눈송이: 3초마다 앞으로 꾸벅 인사, 마우스 올리면 더 깊게 한 번 */
 .rule2 .r-bow {
   height: 44px;
   margin-left: 6px;
@@ -733,7 +695,6 @@ article > .wrap {
   animation: r-bow 3s ease-in-out infinite;
 }
 .rule2 .r-bow:hover { animation: r-bow-deep 0.9s ease-in-out; }
-/* 정면을 보고 있는 그림이라 윗부분이 앞(화면 쪽)으로 기울면서 살짝 납작해지는 걸로 인사 표현 */
 @keyframes r-bow {
   0%, 60%, 100% { transform: perspective(200px) rotateX(0) translateY(0); }
   72%           { transform: perspective(200px) rotateX(28deg) translateY(2px) scaleY(0.9); }
@@ -747,9 +708,7 @@ article > .wrap {
   .rule2 .r-bow, .rule2 .r-bow:hover { animation: none; }
 }
 
-/* 규칙 목록: 교육자료 목록(.drive-list)처럼 카드 테두리 없이 가는 줄로 행을 나눔, 1열 6줄
-   각 행의 [번호 + 문장]은 왼쪽부터 정렬 (사용자 요청으로 가운데 → 왼쪽)
-   번호 칸 폭이 같아서 6줄 모두 문장 시작 위치가 맞음 */
+
 .rule2 .r-grid {
   list-style: none;
   margin: 0;
@@ -764,29 +723,25 @@ article > .wrap {
   border-bottom: 1px solid var(--line);
   transition: background 0.15s;
 }
-.rule2 .r-card:hover { background: rgba(255, 255, 255, 0.05); }   /* 교육자료 행 hover와 같음 */
+.rule2 .r-card:hover { background: rgba(255, 255, 255, 0.05); } 
 .rule2 .r-num {
   flex: none;
   width: 60px;
   text-align: center;
   font-size: 22px;
   line-height: 1;
-  color: var(--yellow);                 /* 교육자료 작성자 칸처럼 노랑 */
+  color: var(--yellow);                
 }
 .rule2 .r-card p {
-  flex: 1 1 auto;                       /* 문장 칸이 남은 폭을 다 씀 */
+  flex: 1 1 auto;                     
   margin: 0;
   font-size: 20px;
   line-height: 1.5;
   color: var(--text);
 }
 
-/* 판넬 2개 아래 여백을 줄이고 그 밑에 노란 띠 */
 .rule2 > .wrap { margin-bottom: 48px; }
 
-/* 맨 아래 노란 띠 marquee: "안그러면 회장이 못 들어오게 할거야미~"가 왼쪽으로 끝없이 흘러감
-   같은 문구 6개를 두 번(총 12개) 이어 붙이고, 트랙을 절반(-50%)만큼 옮기면 처음과 똑같아져서 끊김 없이 반복
-   (갤러리 폴라로이드 marquee와 같은 방식) */
 .rule2 .r-marquee {
   overflow: hidden;
   margin-bottom: 70px;
@@ -807,12 +762,12 @@ article > .wrap {
   color: #0B0B0F;
   white-space: nowrap;
 }
-.rule2 .r-marquee-track span::after {    /* 문구 사이 구분 별 */
+.rule2 .r-marquee-track span::after {    
   content: "★";
   margin-left: 72px;
   color: var(--orange);
 }
-.rule2 .r-marquee:hover .r-marquee-track { animation-play-state: paused; }   /* 마우스 올리면 멈춤 */
+.rule2 .r-marquee:hover .r-marquee-track { animation-play-state: paused; }  
 @keyframes r-marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -821,7 +776,6 @@ article > .wrap {
   .rule2 .r-marquee-track { animation: none; }
 }
 
-/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글씨 (marquee 문구를 한 번만 읽게) */
 .rule2 .r-sr {
   position: absolute;
   width: 1px;
@@ -838,8 +792,6 @@ article > .wrap {
 
 
 
-
-/* 서브 페이지 공통 h1 */
 #subpage_title {
     text-align: center;
     font-family: "Jua", sans-serif;
@@ -847,7 +799,7 @@ article > .wrap {
     font-style: normal;
 }
 
-/* 서브 페이지 공통 article */
+
 .db_article {
     display: flex;
     position: relative;
@@ -862,8 +814,6 @@ article > .wrap {
 }
 
 
-/* [2] 이용규칙 페이지 */
-/* 규칙 안내 목록 Jua체 */
 .db_article .rule_list {
     font-family: "Jua", sans-serif;
     font-weight: 400;
@@ -876,7 +826,7 @@ article > .wrap {
   list-style-type: square;
 }
 
-/* 규칙 준수 본문 Dongle체 */
+
 .db_article .rule_content {
     display: flex;
     font-family: "Dongle", sans-serif;
@@ -887,11 +837,7 @@ article > .wrap {
 }
 
 
-/* [3] 청소담당 페이지 */
-/* 교육자료(learning) 페이지와 같은 구조. 제목(.board-head h1)은 [1]과 공통 스타일을 쓰고,
-   나머지는 모두 .cleanup2 안에서만 적용돼서 다른 페이지에 영향이 없어요. */
 
-/* 조별 색상 */
 .cleanup2 {
   --g1: #FF8A00;
   --g2: #2F9BFF;
@@ -899,10 +845,9 @@ article > .wrap {
   --g4: #3DDC97;
 }
 
-/* [3-1] 상단 배너 (learning_1과 동일) */
+
 .cleanup_1 {
   position: relative;
-  /* 사진 아래쪽이 남색 body로 서서히 이어지게 (사진 끝이 줄처럼 보이지 않게) */
   background-image: linear-gradient(to bottom, rgba(6, 11, 30, 0) 20%, #060B1E 100%), url("res/sub_image.jpg");
   background-attachment: scroll;
   background-position: center;
@@ -911,7 +856,6 @@ article > .wrap {
   height: 150px;
 }
 
-/* 폰트 */
 .cleanup2,
 .cleanup2 button,
 .cleanup2 input,
@@ -920,14 +864,12 @@ article > .wrap {
   font-weight: 400;
 }
 
-/* [3-3] 본문: 판넬을 위아래로 쌓기 */
 .cleanup2 > .wrap {
   flex-direction: column;
   align-items: stretch;
-  gap: 64px;                 /* 청소 판넬과 응원 댓글 판넬 사이 */
+  gap: 64px;                 
 }
 
-/* 큰 판넬 (learning의 #panel-learning과 동일 스타일) */
 .cleanup2 .c-panel {
   box-sizing: border-box;
   padding: 36px 40px 40px;
@@ -944,7 +886,6 @@ article > .wrap {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* 판넬 안 구역 제목 */
 .cleanup2 .c-sec h2 {
   margin: 0 0 18px;
   padding-bottom: 14px;
@@ -954,11 +895,9 @@ article > .wrap {
   border-bottom: 2px solid var(--blue);
 }
 
-/* 청소 판넬 간격: 구역 사이, 제목 라인과 내용 사이 */
 .cleanup2 #panel-cleanup { gap: 104px; }
 .cleanup2 #panel-cleanup .c-sec h2 { margin-bottom: 36px; }
 
-/* 안내 문구 */
 .cleanup2 .c-note {
   margin: 0;
   padding: 16px 22px;
@@ -969,7 +908,6 @@ article > .wrap {
   line-height: 1.8;
 }
 
-/* 조 색 점 (캘린더 범례, 조 카드 공통) */
 .cleanup2 .c-dot {
   flex: none;
   width: 16px;
@@ -981,11 +919,10 @@ article > .wrap {
 .cleanup2 .c-dot.g3 { background: var(--g3); }
 .cleanup2 .c-dot.g4 { background: var(--g4); }
 
-/* [3-4] 캘린더 (캐러셀): 한 번에 한 달, 청소 주간은 형광펜 */
 .cleanup2 .c-cal-area {
   display: flex;
   justify-content: center;
-  align-items: stretch;      /* 캘린더와 조별 일정 박스의 높이를 맞춤 */
+  align-items: stretch;      
   flex-wrap: wrap;
   gap: 28px;
 }
@@ -1053,7 +990,7 @@ article > .wrap {
   font-size: 18px;
   color: var(--text);
 }
-/* 청소 주간: 조별 색 형광펜 (얇은 띠가 숫자 한가운데를 지나감, 끝은 동글동글) */
+
 .cleanup2 .c-slide td.g1 { --hl: #B5691A; }
 .cleanup2 .c-slide td.g2 { --hl: #2A6FB0; }
 .cleanup2 .c-slide td.g3 { --hl: #B58A12; }
@@ -1062,7 +999,7 @@ article > .wrap {
   position: relative;
   z-index: 0;
 }
-/* 띠: 숫자 아래에 놓여요. top = 위에서 내려온 위치, height = 두께 (칸 높이 기준 %) */
+
 .cleanup2 .c-slide td.hl::before {
   content: "";
   position: absolute;
@@ -1070,12 +1007,11 @@ article > .wrap {
   top: 80%;
   height: 22%;
   left: 0;
-  right: -1px;               /* 칸 사이 이음선이 안 보이게 1px 겹침 */
+  right: -1px;              
   background: var(--hl);
 }
 .cleanup2 .c-slide td.hl-s::before { border-radius: 999px 0 0 999px; }
 .cleanup2 .c-slide td.hl-e::before { border-radius: 0 999px 999px 0; right: 0; }
-/* 한 칸짜리 줄(시작이자 끝)은 양쪽 다 둥글게 */
 .cleanup2 .c-slide td.hl-s.hl-e::before { border-radius: 999px; }
 
 .cleanup2 .c-car-dots {
@@ -1095,7 +1031,6 @@ article > .wrap {
 }
 .cleanup2 .c-car-dots button.on { background: var(--orange); }
 
-/* 범례 (조별 청소 주간) */
 .cleanup2 .c-legend-wrap {
   display: flex;
   flex-direction: column;
@@ -1111,11 +1046,11 @@ article > .wrap {
   gap: 16px;
 }
 .cleanup2 .c-legend-item {
-  flex: 1;                   /* 4개 박스가 같은 높이로 위아래를 채움 */
+  flex: 1;                 
   display: flex;
   flex-wrap: wrap;
-  align-content: center;     /* 내용은 박스 세로 중앙 */
-  align-items: flex-start;   /* 색 점은 조 이름 줄에 맞춤 */
+  align-content: center;     
+  align-items: flex-start;   
   gap: 12px;
   padding: 8px 16px;
   border-radius: 16px;
@@ -1125,7 +1060,7 @@ article > .wrap {
 .cleanup2 .c-legend-item .c-dot { margin-top: 3px; }
 .cleanup2 .c-legend-item b {
   display: block;
-  line-height: 22px;         /* 점(16px)과 조 이름의 중앙을 맞춤 */
+  line-height: 22px;         
   margin-bottom: 2px;
   font-size: 18px;
   font-weight: 400;
@@ -1141,7 +1076,6 @@ article > .wrap {
   box-shadow: 0 0 20px rgba(255, 138, 0, 0.25);
 }
 
-/* [3-5] 역할 안내 */
 .cleanup2 .c-roles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1176,7 +1110,6 @@ article > .wrap {
   color: #D9DCEA;
 }
 
-/* [3-6] 조 배정 결과 + 체크리스트 */
 .cleanup2 .c-teams {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1236,7 +1169,6 @@ article > .wrap {
 .cleanup2 .c-team tr:last-child td { border-bottom: none; }
 .cleanup2 .c-team .c-done { text-align: center; width: 64px; }
 
-/* 체크박스: 눌렀을 때 빛나는 효과 */
 .cleanup2 .c-team input[type="checkbox"] {
   position: absolute;
   opacity: 0;
@@ -1284,9 +1216,6 @@ article > .wrap {
 }
 .cleanup2 .c-reset:hover { background: #5b5f7a; }
 
-/* [3-6-1] 관리자 기능 (회장·동방장만 보임, JS가 hidden을 풂) */
-/* 제목 옆 아이콘 버튼: 학기 전환(#sem-toggle, 청소 일정표 옆) · 체크 초기화(#check-reset, 조 배정 결과 옆)
-   (예전 글씨 버튼 .c-reset-row / .c-reset 스타일은 이제 안 씀) */
 .cleanup2 .c-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -1312,9 +1241,8 @@ article > .wrap {
   height: 100%;
   object-fit: contain;
 }
-.cleanup2 .c-icon-btn[hidden] { display: none; }   /* display 지정이 hidden 속성을 덮지 않게 */
+.cleanup2 .c-icon-btn[hidden] { display: none; }  
 
-/* 조 배정표 이름 칸 편집 */
 .cleanup2 .c-team td.c-name-edit {
   cursor: text;
   text-decoration: underline dashed rgba(255, 255, 255, 0.35);
@@ -1327,7 +1255,6 @@ article > .wrap {
   background: rgba(47, 155, 255, 0.1);
 }
 
-/* [3-7] 응원 댓글 */
 .cleanup2 #panel-comment { padding-top: 44px; padding-bottom: 48px; }
 .cleanup2 #panel-comment .c-sec h2 { margin-bottom: 24px; }
 .cleanup2 .c-count { font-size: 20px; color: var(--muted); }
@@ -1389,7 +1316,6 @@ article > .wrap {
 .cleanup2 .c-heart:hover { border-color: #ff6b81; }
 .cleanup2 .c-heart.on { color: #ff6b81; border-color: #ff6b81; }
 
-/* 댓글 삭제 버튼 (회장·동방장만, 하트 오른쪽 맨 끝) */
 .cleanup2 .c-del {
   flex: none;
   padding: 6px 14px;
@@ -1455,7 +1381,6 @@ article > .wrap {
   object-fit: contain;
 }
 
-/* [3-8] 반응형 */
 @media (max-width: 900px) {
   .cleanup2 .c-roles,
   .cleanup2 .c-teams { grid-template-columns: 1fr; }
@@ -1473,7 +1398,6 @@ article > .wrap {
   .cleanup2 .c-comment-form input { width: 100%; }
 }
 
-/*커서*/
 * {
     cursor: url('res/cursor_white.png') 2 2, auto;
 }

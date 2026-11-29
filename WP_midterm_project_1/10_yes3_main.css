@@ -6,29 +6,25 @@ body {
     width: 100%; 
     height: 100%; 
     box-sizing: border-box;
-    background-color: #060B1E; /* 동아리방 페이지와 같은 남색 바탕 */
-    font-family: "Jua", sans-serif; /* 본문 기본: 주아체 */
-    font-synthesis: none;           /* 주아/동글은 굵은 글꼴이 없어서, bold여도 번지게 가짜로 굵히지 않게 */
+    background-color: #060B1E; 
+    font-family: "Jua", sans-serif; 
+    font-synthesis: none;           
 }
 
-/* 제목: 동글체 (동글체는 글자가 작게 보여서 크기를 키움) */
 .main2_title, .main3_title, .main4_title, .main2_1 h2, .invent_title {
     font-family: "Jua", sans-serif;
     font-weight: 400;
     line-height: 1;
 }
 
-/* footer 글씨도 주아체로 (common.css의 Noto Sans KR는 불러오지 않아서 기본 글꼴로 나왔음) */
 .ft {
     font-family: "Jua", sans-serif;
 }
 
-/*--메인1------------------------------------------*/
 .main1 {
     position: relative;
     top: 0;
     left: 0;
-    /* 위: 배경 이미지 / 아래쪽(SCROLL 부근)으로 갈수록 남색(#060B1E)으로 자연스럽게 */
     background-image:
         linear-gradient(to bottom, rgba(6, 11, 30, 0) 55%, rgba(6, 11, 30, 0.7) 82%, #060B1E 100%),
         url(res/mainpagedesign.png);
@@ -54,9 +50,7 @@ body {
     color: #e1e8ee;
 }
 
-/* 서브타이틀 파도타기: 새로고침하면 앞 글자부터 차례로 통 튀어 올랐다 내려옴 (한 번만)
-   글자마다 <span style="--i:번호">, 번호만큼 늦게 시작 */
-.wave_sr {                               /* 화면 읽기용 전체 문장 (화면엔 안 보임) */
+.wave_sr {                               
     position: absolute;
     width: 1px;
     height: 1px;
@@ -65,14 +59,14 @@ body {
     white-space: nowrap;
 }
 .wave_letters span {
-    display: inline-block;               /* transform이 먹도록 */
-    white-space: pre;                    /* 띄어쓰기 칸도 글자처럼 유지 */
+    display: inline-block;              
+    white-space: pre;                    
     animation: sub-wave 0.7s ease-in-out both;
     animation-delay: calc(0.4s + var(--i) * 0.05s);
 }
 @keyframes sub-wave {
     0%   { transform: translateY(0);     color: #e1e8ee; }
-    40%  { transform: translateY(-16px); color: #ffbc00; }   /* 꼭대기에서 노랑으로 반짝 */
+    40%  { transform: translateY(-16px); color: #ffbc00; }   
     100% { transform: translateY(0);     color: #e1e8ee; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -93,7 +87,7 @@ body {
     color: #37a1ff;
 }
    
-/* 메인1 바닥에 있는 스티커 4개 */
+
 .stickers {
     position: absolute;
     bottom: 12vh;
@@ -111,7 +105,6 @@ body {
     font-weight: bold;
 }
 
-/* ABOUT US 스티커 */
 .main2_sticker {
     background-color: #ffbc00;
     color: #000;
@@ -124,7 +117,6 @@ body {
     transform: translateY(-20px); 
 }
 
-/* HISTORY 스티커 */
 .main3_sticker {
     background-color: white;
     color: #0b1a2a;
@@ -137,7 +129,6 @@ body {
     transform: translateY(-20px); 
 } 
 
-/* INVENTORS 스티커 */
 .main4_sticker {
     background-color: #0078d7;
     color: white;
@@ -150,7 +141,6 @@ body {
     transform: translateY(-20px); 
 }
 
-/* 지원하기! 스티커 */
 .apply_sticker {
     background-color: #ff6600;
     color: white;
@@ -163,8 +153,6 @@ body {
     transform: scale(1.5);
 }
 
-/* 스티커 4개 음영 (모양·색은 그대로, 그림자만)
-   아래쪽 딱딱한 그림자 = 각 색의 진한 색 (footer "지원하기!" 버튼과 같은 방식) + 바닥에 은은한 그림자 */
 .main2_sticker { box-shadow: 0 5px 0 #b9850a, 0 10px 18px rgba(0, 0, 0, 0.45); }
 .main3_sticker { box-shadow: 0 5px 0 #9aa3b0, 0 10px 18px rgba(0, 0, 0, 0.45); }
 .main4_sticker { box-shadow: 0 5px 0 #004f8f, 0 10px 18px rgba(0, 0, 0, 0.45); }
@@ -179,18 +167,16 @@ body {
 }
 
 
-/*--메인2: ABOUT US--------------------------------*/
 .main2 {
     width: 100%; 
-    min-height: 100vh; /* 좁은 화면에서 발명품 캐러셀이 아래로 내려가도 넘치지 않게 */
-    padding: 12vh 0 8vh; /* 위: nav에 가리지 않게 */
+    min-height: 100vh; 
+    padding: 12vh 0 8vh; 
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap:10px;
-    /* 동아리방 화면처럼 남색 바탕 + 은은한 파란/주황 빛 */
     background:
         radial-gradient(420px circle at 12% 50%, rgba(10, 60, 130, 0.35), transparent 70%),
         radial-gradient(380px circle at 88% 55%, rgba(120, 80, 20, 0.18), transparent 70%),
@@ -211,10 +197,10 @@ body {
     flex-direction: row;
     align-items: center; 
     justify-content: center;
-    flex-wrap: wrap; /* 화면이 좁으면 발명품 캐러셀이 아래 줄로 */
-    column-gap: max(8vw, 90px); /* 왼쪽 영역과 오른쪽 발명품 캐러셀 사이의 간격 */
+    flex-wrap: wrap; 
+    column-gap: max(8vw, 90px); 
     row-gap: 40px;
-    padding: 0 60px; /* 사진 양옆 ◀ ▶ 화살표 자리 */
+    padding: 0 60px; 
     box-sizing: border-box;
     max-width: 100%;
 }
@@ -240,7 +226,7 @@ body {
     margin-bottom: 20px;
     color: #f8f9fa;
 }
-.main2_1 h2.people { color: #37a1ff; }        /* "엉뚱한 사람들" 전부 파랑 (첫 화면 .people 색) */
+.main2_1 h2.people { color: #37a1ff; }      
 
 .aboutungsa {
     font-size: 16px;
@@ -249,9 +235,6 @@ body {
     text-align: left;
 }
 
-
-/* ---------- 주요활동 사진 캐러셀 (스크립트는 index.html 안 <script>) ----------
-   크기만 ABOUT US 왼쪽 칸(450px)에 맞춤: 40vw → 450px, 높이 30vw → 3:2 비율 */
 .carousel {
     display: flex;
     flex-direction: column;
@@ -279,7 +262,6 @@ body {
     overflow: hidden;
 }
 
-/* 이미지: 비율을 유지하면서 슬라이드 영역을 꽉 채움 */
 .carousel-slide img {
     width: 100%;
     height: 100%;
@@ -309,27 +291,23 @@ body {
     background-color: rgb(236, 236, 236);
 }
 
-/* ---------- 오른쪽 "엉뚱한 발명품" 캐러셀 (JS: 10_yes3_main.js) ----------
-   - 캐러셀 아래 제목은 왼쪽 "엉뚱한사람들"(.main2_1 h2)과 같은 크기(40px)·글꼴·색(#f8f9fa)
-   - 사진 + 아래 설명이 한 칸(figure), 칸들을 가로로 늘어놓고 트랙을 translateX로 옮김
-   - ‹ › 버튼 모양은 왼쪽 캐러셀 .carousel-control / .control-btn 재사용 */
 .main2_3 {
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 100%;
 }
-.invent_title {                        /* 캐러셀 아래 제목: 왼쪽 .main2_1 h2 "엉뚱한사람들"과 같게 */
+.invent_title {                       
     margin: 20px 0 0;
     font-size: 40px;
     color: #f8f9fa;
     text-align: center;
 }
-.invent_title.ungdoong { color: #ff8800; }    /* "엉뚱한 발명품" 전부 주황 (첫 화면 .ungdoong 색) */
+.invent_title.ungdoong { color: #ff8800; }  
 .invent_view {
-    width: 450px;                      /* 왼쪽 사진 캐러셀과 같은 폭 */
+    width: 450px;                    
     max-width: 100%;
-    overflow: hidden;                  /* 옆 칸은 숨김 */
+    overflow: hidden;                  
     border-radius: 10px;
     background: #101734;
 }
@@ -339,7 +317,7 @@ body {
 }
 .invent_slide {
     flex: none;
-    width: 100%;                       /* 한 칸 = 보이는 창 폭 → JS에서 -100%씩 옮기면 한 칸씩 넘어감 */
+    width: 100%;                       
     margin: 0;
 }
 .invent_slide img {
@@ -348,7 +326,7 @@ body {
     aspect-ratio: 3 / 2;
     object-fit: cover;
 }
-.invent_slide img[src$=".png"] {       /* 엉사 눈송이 그림은 잘리지 않게 전체를 보여줌 */
+.invent_slide img[src$=".png"] {       
     object-fit: contain;
     background: #f5f3ee;
 }
@@ -359,7 +337,7 @@ body {
     line-height: 1.5;
     color: #f8f9fa;
 }
-.invent_slide figcaption strong {      /* 발명품 이름 */
+.invent_slide figcaption strong {      
     display: block;
     margin-bottom: 4px;
     font-weight: normal;
@@ -368,8 +346,6 @@ body {
 }
 
 
-
-/*---메인3: HISTORY---------------------------------------------*/
 .main3 {
     background-color: white; 
     width: 100%; 
@@ -433,7 +409,7 @@ body {
     width: 60px;
 }
 
-/* 상 이름(금상·은상·우수상 …)과 창설·개설: 노란 글씨만 (html에서 <span class="award">로 감쌈) */
+
 .main3 .award {
     color: #ffbc00;
 }
@@ -447,11 +423,8 @@ body {
     object-fit: contain;
 }
 
-/* ---------- 눈송이 녹는 연출 ----------
-   숨긴 체크박스(#snow-melt)를 label(눈송이 그림)로 켜고 끔
-   - 켜짐(:checked): 아래로 주저앉으며 녹고 → 물웅덩이 + 물방울
-   - 꺼짐: 통통 튀며 다시 얼어붙음 */
-.snow-toggle {                      /* 체크박스는 안 보이게 */
+
+.snow-toggle {                      
     position: absolute;
     opacity: 0;
     width: 0;
@@ -465,14 +438,12 @@ body {
 
 .snow-label .main3_ungsasong {
     display: block;
-    transform-origin: 50% 100%;     /* 발밑을 기준으로 주저앉기 */
-    /* 다시 얼어붙을 때: 통통 튀며 원래대로 */
+    transform-origin: 50% 100%;     
     transition: transform 0.8s cubic-bezier(0.2, 1.6, 0.4, 1),
                 filter 0.6s,
                 opacity 0.3s;
 }
 
-/* 마우스 올리면 덜덜 떨기 (눌러보라는 신호) */
 .snow-toggle:not(:checked) + .snow-label:hover .main3_ungsasong {
     animation: snow-shiver 0.4s ease-in-out infinite;
 }
@@ -482,17 +453,15 @@ body {
     75%      { transform: rotate(2deg); }
 }
 
-/* 녹는 중: 납작하게 퍼지면서 흐려지고 사라짐 */
 .snow-toggle:checked + .snow-label .main3_ungsasong {
     transform: scale(1.35, 0.05);
     filter: blur(4px) saturate(0.4) brightness(1.4);
     opacity: 0;
     transition: transform 1.6s cubic-bezier(0.6, 0, 0.9, 0.6),
                 filter 1.2s ease-in,
-                opacity 0.5s ease-in 1.2s;      /* 거의 다 녹은 뒤 사라짐 */
+                opacity 0.5s ease-in 1.2s;     
 }
 
-/* 물웅덩이: 녹기 시작하면 발밑에서 퍼짐 */
 .snow-label::after {
     content: "";
     position: absolute;
@@ -513,12 +482,11 @@ body {
     transition: transform 1s ease-out 0.6s;
     animation: puddle-shine 2.4s ease-in-out 1.6s infinite;
 }
-@keyframes puddle-shine {               /* 웅덩이가 살짝 일렁임 */
+@keyframes puddle-shine {              
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.7; }
 }
 
-/* 물방울: 녹는 동안 뚝뚝 떨어짐 */
 .snow-label::before {
     content: "";
     position: absolute;
@@ -547,11 +515,10 @@ body {
 }
 
 
-/*---메인4: INVENTORS--------------------------------------------*/
 .main4 {
     background-color: #f8f9fa;
     width: 100%; 
-    min-height: 100vh; /* 화면이 좁아져 줄이 늘어나도 내용이 넘치지 않게 */
+    min-height: 100vh; 
     padding-top: 8vh;
     padding-bottom: 8vh;
     display: flex;
@@ -586,13 +553,7 @@ body {
     width: 100%;
 }
 
-/* ---------- 조직도: footer와 같은 톤 (네온 X) ----------
-   HTML 구조는 그대로. 색은 주황 · 흰색 · 남색만.
-   - 카드 바탕 = footer 아래쪽과 같은 철판 무늬(footer-plate.png) + 남색
-   - 직책 배지 = footer "지원하기!" 버튼과 같은 주황 알약
-   - 소제목 = footer MENU/COMMUNITY 같은 주황 글씨 */
 
-/* 소제목(임원진 / 부원): footer 칸 제목처럼 주황 글씨 + 짧은 밑줄 */
 .org_executive > span, .org_inventors > span {
     margin-bottom: 22px;
     padding-bottom: 8px;
@@ -612,12 +573,12 @@ body {
     gap: 16px;
 }
 
-/* 카드 공통: 남색 철판 바탕 + 얇은 테두리 */
+
 .org_executive li, .org_inventors li {
     position: relative;
     padding: 18px 12px 14px;
     border: 1px solid #2c323d;
-    border-top: 3px solid #3a4a7a;          /* 부원: 남색 윗선 */
+    border-top: 3px solid #3a4a7a;          
     border-radius: 12px;
     background: #141a2b url("res/footer-plate.png");
     color: #ffffff;
@@ -628,23 +589,15 @@ body {
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* 임원진: 주황 윗선 */
+
 .org_executive li {
     border-top-color: #FF8A00;
 }
-
-/* 마우스 올리면: 살짝 떠오르고 테두리 주황 + footer 버튼 같은 딱딱한 그림자 */
-/*.org_executive li:hover, .org_inventors li:hover {
-    transform: translateY(-4px);
-    border-color: #FF8A00;
-    box-shadow: 0 4px 0 #b44a00;
-}*/ 
 
 .org_executive ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    /* 3칸 grid: 임원진 6명이 3명씩 2줄로 나란히 */
     display: grid;
     grid-template-columns: repeat(3, 160px);
     justify-content: center;
@@ -658,7 +611,6 @@ body {
     box-sizing: border-box;
 }
 
-/* 화면이 아주 좁을 때: 임원진 2칸씩 (3줄) */
 @media (max-width: 680px) {
     .org_executive ul {
         grid-template-columns: repeat(2, 160px);
@@ -673,7 +625,6 @@ body {
     width: 150px;
 }
 
-/* 직책: footer "지원하기!"와 같은 주황 알약 */
 .role {
     display: inline-block;
     margin-bottom: 8px;
@@ -685,7 +636,6 @@ body {
 
 }
 
-/* 이름: 흰 글씨 */
 .org_executive li span:nth-child(2),
 .org_inventors li span:nth-child(1) {
     margin-bottom: 5px;
@@ -693,7 +643,6 @@ body {
     color: #ffffff;
 }
 
-/* 학번·학과: footer 보조 글씨와 같은 회색 */
 .org_executive li span:nth-child(3),
 .org_inventors li span:nth-child(2) {
     font-size: 11px;
@@ -712,10 +661,6 @@ body {
 }
 
 
-/*---index 전용: footer 색 이어지게------------------------*/
-/* nav 뒤 blur 칸(.nav_bg)과 nav 글씨 위치는 10_yes3_common.css (모든 페이지 공통) */
-
-/* footer 바닥 그림 뒤가 흰색으로 비지 않도록 INVENTORS 끝 색 → footer 패널 색 그라데이션 */
 .ft-stage {
     background:
         url("res/footer-floor.png") no-repeat center top,
@@ -723,13 +668,9 @@ body {
 }
 
 
-/*===============================================================
-  배경 장식 (오락실 느낌): 네온사인 / 크레용 글씨 / 별 / 전구
-  - .deco 안의 요소들은 글자·사진 "뒤"에 깔리고, 클릭도 안 막아요
-================================================================*/
 .main2, .main3, .main4 {
     position: relative;
-    isolation: isolate;          /* 장식(z-index:-1)이 섹션 배경 위, 내용 아래에 오도록 */
+    isolation: isolate;         
 }
 
 .deco {
@@ -738,21 +679,18 @@ body {
     width: 100%; height: 100%;
     overflow: hidden;
     z-index: -1;
-    pointer-events: none;        /* 장식이 버튼/링크 클릭을 막지 않게 */
+    pointer-events: none;       
 }
 
-/* main1은 안에 고정 nav가 있어서 isolation을 쓰면 nav가 아래 섹션에 가려짐 → 별만 z-index 0으로 */
 .main1 .deco {
     z-index: 0;
 }
 
-/* SVG 필터 정의용 (화면에 자리 차지 X) */
 .deco-defs {
     position: absolute;
     width: 0; height: 0;
 }
 
-/* ---------- 별 (반짝반짝) ---------- */
 .star {
     position: absolute;
     font-style: normal;
@@ -793,7 +731,6 @@ body {
 .main4 .star:nth-of-type(3) { bottom: 22%; left: 14%; }
 .main4 .star:nth-of-type(4) { top: 12%; right: 26%; }
 
-/* ---------- 네온사인 ---------- */
 .neon-sign {
     position: absolute;
     padding: 12px 26px;
@@ -805,7 +742,6 @@ body {
     white-space: nowrap;
     animation: neon-flicker 7s infinite;
 }
-/* 네온 색: 글자는 하얗게 빛나고 테두리·번짐은 각 색으로 */
 .neon-blue {
     color: #37a1ff;
     text-shadow: 0 0 2px #fff, 0 0 8px #37a1ff, 0 0 20px #37a1ff, 0 0 40px #37a1ff;
@@ -822,13 +758,11 @@ body {
     box-shadow: 0 0 8px #ff5fa2, 0 0 24px rgba(255, 95, 162, 0.6), inset 0 0 12px rgba(255, 95, 162, 0.6);
 }
 
-/* 가끔 지지직- 깜빡이는 네온 */
 @keyframes neon-flicker {
     0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
     20%, 24%, 55%                     { opacity: 0.35; }
 }
 
-/* 오락실 간판처럼 전구 테두리 (두 겹이 번갈아 깜빡) */
 .with-bulbs::before,
 .with-bulbs::after {
     content: "";
@@ -851,12 +785,10 @@ body {
     50%  { opacity: 0.15; }
 }
 
-/* 섹션별 네온 위치 */
 .main2 .neon-sign { top: 17%; left: 5%; transform: rotate(-6deg); }
 .main3 .neon-sign { top: 16%; right: 6%; transform: rotate(4deg); font-size: 24px; }
 .main4 .neon-sign { top: 14%; left: 5%; transform: rotate(-4deg); font-size: 24px; }
 
-/* ---------- 크레용 글씨 ---------- */
 .crayon {
     position: absolute;
     font-family: "Gaegu", "Jua", sans-serif;
@@ -864,8 +796,8 @@ body {
     font-size: 76px;
     line-height: 1;
     white-space: nowrap;
-    filter: url(#crayon);                     /* 거친 크레용 질감 */
-    text-decoration: underline wavy;          /* 크레용으로 쓱쓱 그은 밑줄 */
+    filter: url(#crayon);                     
+    text-decoration: underline wavy;          
     text-decoration-thickness: 4px;
     text-underline-offset: 14px;
     opacity: 0.9;
@@ -875,10 +807,9 @@ body {
 .crayon-orange { color: #ff8a2a; }
 
 .main2 .crayon { bottom: 9%; right: 5%; transform: rotate(-8deg); }
-.main3 .crayon { bottom: 6%; right: 4%;   /* 연혁 목록(왼쪽)과 겹치지 않게 눈송이 쪽 오른쪽 아래로 (원래 bottom 7%, left 4%) */ transform: rotate(5deg); font-size: 56px; }
+.main3 .crayon { bottom: 6%; right: 4%;   transform: rotate(5deg); font-size: 56px; }
 .main4 .crayon { bottom: 12%; right: 6%; transform: rotate(7deg); }
 
-/* ---------- 전구 줄 (HISTORY 위쪽) ---------- */
 .string-lights {
     position: absolute;
     top: 0;
@@ -889,14 +820,13 @@ body {
 .string-lights .blink-a { animation: bulb-chase 1.4s steps(1) infinite; }
 .string-lights .blink-b { animation: bulb-chase 1.4s steps(1) infinite 0.7s; }
 
-/* ---------- INSERT US COIN: 전구 테두리 네온 간판 + 톱니바퀴 + 별 ----------
-   (배경의 네온사인들과 같은 감성. 전구 테두리는 위의 .with-bulbs 재사용) */
+
 .insert-coin {
-    position: relative;                  /* 전구 테두리·별 위치 기준 */
+    position: relative;               
     display: inline-flex;
     align-items: center;
     gap: 18px;
-    margin-top: 90px;                    /* 조직도 아래로 충분히 띄워서 안 겹치게 */
+    margin-top: 90px;                   
     padding: 16px 34px;
     border: 3px solid #ffb347;
     border-radius: 18px;
@@ -912,10 +842,10 @@ body {
         0 0 10px rgba(255, 179, 71, 0.6),
         0 0 30px rgba(255, 136, 0, 0.3),
         inset 0 0 14px rgba(255, 179, 71, 0.35);
-    animation: neon-flicker 7s infinite;     /* 가끔 지지직 (네온사인과 같은 효과) */
+    animation: neon-flicker 7s infinite;     
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.insert-coin:hover, .insert-coin:focus-visible {   /* 마우스 올리면 불이 더 밝게 + 살짝 커짐 */
+.insert-coin:hover, .insert-coin:focus-visible {   
     animation: none;
     transform: scale(1.06);
     color: #ffffff;
@@ -925,7 +855,7 @@ body {
         inset 0 0 20px rgba(255, 179, 71, 0.5);
 }
 
-/* 톱니바퀴: 양옆에서 서로 반대로 빙글빙글 (발명동아리 느낌) */
+
 .coin-gear {
     width: 1.1em;
     height: 1.1em;
@@ -936,16 +866,16 @@ body {
 .coin-gear-right {
     animation-direction: reverse;
 }
-.insert-coin:hover .coin-gear {          /* 마우스 올리면 더 빨리 돎 */
+.insert-coin:hover .coin-gear {        
     animation-duration: 1.5s;
 }
-.gear-teeth {                            /* 굵은 점선 원 = 톱니 12개 */
+.gear-teeth {                          
     fill: none;
     stroke: currentColor;
     stroke-width: 6;
     stroke-dasharray: 4.19 4.19;
 }
-.gear-body {                             /* 가운데 고리 */
+.gear-body {                            
     fill: none;
     stroke: currentColor;
     stroke-width: 6;
@@ -971,24 +901,18 @@ body {
 @media (max-width: 680px) {
     .insert-coin { font-size: 18px; gap: 10px; padding: 12px 20px; }
 }
-/* 화면이 좁으면 큰 장식(네온·크레용)은 내용과 겹치니까 숨기고 별·전구만 */
 @media (max-width: 1200px) {
     .neon-sign, .crayon { display: none; }
 }
 
-/* '움직임 줄이기' 설정을 켠 사용자에겐 애니메이션 끄기 */
 @media (prefers-reduced-motion: reduce) {
     .title_line2, .people { animation: none; }
     .carousel_track, .invent_track { transition: none; }
 }
 
 
-/*===============================================================
-  footer 감성술집 톤 맞추기 (메인 페이지에서만 덮어씀, common.css는 그대로)
-  - 밝은 철판 바닥·원색 발명품이 혼자 튀지 않도록:
-    바닥 위에 어둑한 안개 + 호박색/하늘색 조명을 깔고, 발명품은 채도 낮추고 은은하게 빛나게
-================================================================*/
-.ft-stage::before {                      /* 바닥 위 어둑한 안개 + 양쪽 네온 조명 */
+
+.ft-stage::before {                     
     content: "";
     position: absolute;
     top: 0; left: 0;
@@ -1001,19 +925,19 @@ body {
         linear-gradient(to bottom, rgba(18, 22, 32, 0) 0%, rgba(6, 11, 30, 0.55) 62%, rgba(6, 11, 30, 0.78) 100%);
 }
 
-.ft-item {                               /* 발명품은 안개 위로 */
+.ft-item {                         
     z-index: 1;
 }
 
-.ft-obj img {                            /* 발명품: 원색을 살짝 죽이고 조명 받은 듯 은은한 빛 */
+.ft-obj img {                          
     filter: saturate(0.75) brightness(0.92) drop-shadow(0 0 10px rgba(255, 190, 90, 0.35));
     transition: filter 0.25s;
 }
-.ft-obj:hover img {                      /* 마우스 올리면 불이 들어온 듯 */
+.ft-obj:hover img {                   
     filter: saturate(1) brightness(1.05) drop-shadow(0 0 16px rgba(255, 200, 110, 0.7));
 }
 
-.ft-shadow {                             /* 그림자 대신 발밑 조명 웅덩이 */
+.ft-shadow {                         
     background: radial-gradient(ellipse at center, rgba(255, 190, 90, 0.28), rgba(6, 11, 30, 0.5) 60%, transparent 75%);
 }
 
