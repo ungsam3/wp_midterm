@@ -343,7 +343,7 @@
             let gachaReady = false;     // JSON을 다 불러오고, 뽑기가 안 돌 때만 true
             let dragging = false;       // 지금 레버를 잡고 있는지
             let startX = 0;             // 잡은 순간의 마우스 x좌표
-            let leverAngle = 0;         // 지금 막대 각도 (0 = 원래 자리, 음수 = 왼쪽으로 기울어짐)
+            let leverAngle = 0;         // 지금 막대 각도 
             const PULL_ANGLE = -55;     
 
             function setLeverAngle(angle) {
@@ -362,7 +362,7 @@
             // 레버 밖으로 마우스가 나가도 계속 따라오도록 window에 걸어 둠
             window.addEventListener("mousemove", (event) => {
                 if (!dragging) return;
-                const moved = event.clientX - startX;           // 왼쪽으로 가면 음수
+                const moved = event.clientX - startX;           
                 setLeverAngle(Math.max(PULL_ANGLE, Math.min(0, moved / 2)));
             });
 
@@ -391,7 +391,7 @@
 
 
             fetch("10_yes3_gallery.json")
-                .then(response => response.json())        // 응답 본문을 JSON으로 변환
+                .then(response => response.json())        // 본문JSON으로 변환
                 .then(data => {
                     galleryPhotos = data.photos;
                     buildYearPhotos();                          
@@ -405,7 +405,7 @@
                     document.getElementById("y2026").innerText = "사진 목록을 불러오지 못했어요. Live Server로 열어 주세요.";
                 });
         </script>
-        <script src="10_yes3_rocket.js"></script>  <!-- footer 로켓 → 판넬 위 착륙 -->
+        <script src="10_yes3_rocket.js"></script>  
     </body>
 </html>
 

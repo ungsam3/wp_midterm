@@ -1,21 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Dongle&family=Jua&display=swap');
 
-/* 컴포넌트 */
-/* -------------------
-후원 페이지 (메인의 INSERT US COIN에서 연결)
-- footer 디자인과 맞춤: 위는 철판 바닥 + 발명품(로봇·톱니바퀴·전구), 아래는 철판 무늬 판넬
-- 네온 없음. 색은 사이트에 이미 있는 색만 사용
-  남색 #060B1E / 판넬 #161a21 / 테두리 #2c323d / 글씨 #dfe5ee, 보조 #8a94a3
-  주황 #FF6A00(그림자 #b44a00) / 노랑 #FDB813 / 파랑 #3A9BFF
-[1] 페이지 배경
-[2] 카드
-[3] 위쪽 무대 (바닥 + 아이콘)
-[4] 아래 판넬 (1번: BUY US A COIN / 2번: 계좌 정보)
-[5] 버튼
---------------------- */
-
-
-/* [1] 페이지 배경: 서브 페이지 첫 화면과 같은 사진 + 남색 */
 body {
     margin: 0;
     min-height: 100vh;
@@ -32,7 +16,6 @@ body {
 }
 
 
-/* [2] 카드 */
 .coin-card {
     width: 520px;
     max-width: calc(100% - 32px);
@@ -44,7 +27,6 @@ body {
 }
 
 
-/* [3] 위쪽 무대: footer 바닥 그림 위에 발명품 세 개 */
 .coin-stage {
     position: relative;
     height: 210px;
@@ -56,7 +38,6 @@ body {
     bottom: 34px;
 }
 
-/* 로봇: 마우스 올리면 폴짝 */
 .coin-robot {
     left: 13%;
     width: 92px;
@@ -73,7 +54,6 @@ body {
     45%      { transform: translateY(-26px); }
 }
 
-/* 톱니바퀴: footer 그림체(굵은 검정 외곽선 + 노랑), 천천히 회전 */
 .coin-gear {
     left: 50%;
     bottom: 46px;
@@ -97,14 +77,13 @@ body {
     stroke-width: 4;
 }
 .coin-gear:hover svg {
-    animation-duration: 2s;              /* 마우스 올리면 빨리 돎 */
+    animation-duration: 2s;              
 }
 @keyframes gear-spin {
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
 }
 
-/* 전구: 평소엔 꺼짐, 마우스 올리거나 계좌 화면(#account)이면 켜짐 */
 .coin-bulb {
     right: 13%;
     width: 84px;
@@ -117,7 +96,6 @@ body {
 }
 
 
-/* [4] 아래 판넬: footer 아래쪽과 같은 철판 무늬 */
 .coin-panel {
     position: relative;
     padding: 34px 40px 36px;
@@ -132,7 +110,6 @@ body {
     text-align: center;
 }
 
-/* 2번 화면: 평소엔 숨김 → 주소가 #account일 때 보이고, 1번 화면은 숨김 */
 .coin-account {
     display: none;
 }
@@ -143,7 +120,6 @@ body {
     display: none;
 }
 
-/* 작은 영어 제목: footer MENU/CONTACT 칸 제목과 같은 노랑 */
 .coin-label {
     margin: 0;
     font-size: 15px;
@@ -151,7 +127,6 @@ body {
     color: #FDB813;
 }
 
-/* 큰 제목: 동글체 */
 .coin-title {
     margin: 4px 0 10px;
     font-family: "Dongle", sans-serif;
@@ -170,7 +145,6 @@ body {
     color: #FF7A1A;
 }
 
-/* 계좌 정보: 영어 + 기울임 */
 .account {
     width: 100%;
     margin: 6px 0 0;
@@ -200,7 +174,7 @@ body {
     font-size: 24px;
     letter-spacing: 1px;
     color: #3A9BFF;
-    user-select: all;                    /* 한 번 누르면 계좌번호 전체 선택 → Ctrl+C */
+    user-select: all;                   
 }
 
 .coin-tip {
@@ -210,7 +184,6 @@ body {
 }
 
 
-/* [5] 버튼: footer "지원하기!"와 같은 주황 알약 + 딱딱한 그림자 */
 .coin-buttons {
     display: flex;
     gap: 14px;
@@ -232,7 +205,7 @@ body {
     transform: translateY(4px);
     box-shadow: none;
 }
-.coin-btn-gray {                         /* 보조 버튼: 어두운 회색 */
+.coin-btn-gray {                        
     background: #2c323d;
     color: #dfe5ee;
     box-shadow: 0 4px 0 #14171d;
@@ -242,7 +215,6 @@ body {
 }
 
 
-/* 좁은 화면 */
 @media (max-width: 560px) {
     .coin-panel { padding: 28px 22px 30px; }
     .coin-title { font-size: 56px; }
@@ -250,7 +222,6 @@ body {
     .coin-bulb  { right: 6%; }
 }
 
-/* '움직임 줄이기' 설정을 켠 사용자에겐 애니메이션 끄기 */
 @media (prefers-reduced-motion: reduce) {
     .coin-gear svg, .coin-robot:hover { animation: none; }
 }
