@@ -411,18 +411,14 @@
             </div>
         </footer>
         <script>renderNav();</script>
-        <!-- 관리자 버튼 보이기 (회장·부회장·동방장, 10_yes3_auth.js의 getRole)
-             + 버튼(#add-photo)과 연도별 사진 카드마다 호버 시 보이는 삭제 버튼(.g-del-btn)
-             지금은 보이기만 하고, 실제 추가·삭제 기능은 아직 연결 안 함 -->
         <script>
             (function () {
                 var role = getRole();
-                var isAdmin = role === 'president' || role === 'vice' || role === 'dbmanager';
+                var isAdmin = role === 'president' || role === 'vice';
                 if (!isAdmin) return;
 
                 document.getElementById('add-photo').hidden = false;
 
-                // 연도별 사진 카드마다 삭제 버튼 넣기 (marquee·라이트박스는 건드리지 않음)
                 var cards = document.querySelectorAll('.pic-2026-each, .pic-2025-each, .pic-2024-each');
                 for (var i = 0; i < cards.length; i++) {
                     var title = cards[i].querySelector('h3');
