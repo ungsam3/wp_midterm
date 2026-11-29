@@ -882,6 +882,14 @@ article.gallery2 { padding-top: 25px; }       /* 교육자료 article.learning2�
 }
 .gallery2 .g-del-btn:hover { background: var(--orange); }
 
+/* 설명 멘트 안 링크 (JSON에 link가 있는 사진, 예: 한강호 경주대회 뉴스 기사) */
+.gallery2 .desc-link {
+  color: var(--yellow);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.gallery2 .desc-link:hover { color: var(--orange); }
+
 /*커서: 어두운 바탕이라 흰색 커서로*/
 * {
     cursor: url('res/cursor_white.png') 2 2, auto;

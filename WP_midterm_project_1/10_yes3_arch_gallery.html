@@ -474,7 +474,24 @@
                 document.getElementById("today-link").setAttribute("href", "#" + photo.id);
                 // 멘트를 적어 둔 사진이면 그 멘트, 아직 비어 있으면 기본 문구
                 if (photo.desc) {
-                    document.getElementById("today-desc").innerText = photo.desc;
+                    showDesc(document.getElementById("today-desc"), photo);
+                }
+            }
+
+            /* ===== 설명 멘트 + 링크 =====
+               JSON의 desc는 글자 그대로(innerText) 넣고,
+               link가 있는 사진만 <a> 태그를 새로 만들어 뒤에 붙임 (누르면 새 탭으로 열림)
+               11주차: innerText, createElement, createTextNode, setAttribute, appendChild / 3주차: a href, target */
+            function showDesc(box, photo) {
+                box.innerText = photo.desc || "";
+                if (photo.link) {
+                    const a = document.createElement("a");
+                    a.setAttribute("href", photo.link);
+                    a.setAttribute("target", "_blank");          // 새 탭으로 열기
+                    a.setAttribute("class", "desc-link");
+                    a.innerText = "🔗 기사 보기";
+                    box.appendChild(document.createTextNode(" "));
+                    box.appendChild(a);
                 }
             }
 
@@ -499,7 +516,7 @@
                     // 멈춤: 당첨 표시 + 설명 멘트 + 창을 누르면 그 사진 라이트박스로 (3주차: #id 링크)
                     gachaMachine.setAttribute("class", "gacha-machine win");
                     gachaCap.innerText = "당첨! " + photo.title;
-                    gachaMent.innerText = photo.desc;           // JSON에 적은 멘트 (비어 있으면 아무것도 안 보임)
+                    showDesc(gachaMent, photo);                 // JSON에 적은 멘트 (+ link가 있으면 링크)
                     gachaLink.setAttribute("href", "#" + photo.id);
                     gachaLink.setAttribute("title", "크게 보기");
                     gachaReady = true;                          // 다시 당길 수 있게
