@@ -240,6 +240,7 @@ body {
     margin-bottom: 20px;
     color: #f8f9fa;
 }
+.main2_1 h2.people { color: #37a1ff; }        /* "엉뚱한 사람들" 전부 파랑 (첫 화면 .people 색) */
 
 .aboutungsa {
     font-size: 16px;
@@ -324,6 +325,7 @@ body {
     color: #f8f9fa;
     text-align: center;
 }
+.invent_title.ungdoong { color: #ff8800; }    /* "엉뚱한 발명품" 전부 주황 (첫 화면 .ungdoong 색) */
 .invent_view {
     width: 450px;                      /* 왼쪽 사진 캐러셀과 같은 폭 */
     max-width: 100%;
