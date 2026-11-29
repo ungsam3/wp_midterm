@@ -218,7 +218,6 @@
 
             var nextId = 1;    // 새 글 번호 = 지금 있는 글 번호 중 가장 큰 것 + 1 (startList에서 정함)
 
-            // ---- 권한: 승인 / 승인취소 버튼은 회장·부회장만 (10_yes3_auth.js의 getRole) ----
             var role = getRole();
             var canApprove = role === 'president' || role === 'vice';
 
@@ -286,7 +285,6 @@
                             '<span class="post-author">' + esc(p.author) + '</span>' +
                             '<div class="post-main">' +
                                 '<div class="post-title"><span class="tag tag-' + p.category + '">' + CAT_LABEL[p.category] + '</span>' + esc(p.title) +
-                                    // 인증 배지: 제목 바로 옆, 승인된 글만 보임
                                     '<span class="cert-badge"' + (p.approved ? '' : ' hidden') + '>✔ 인증</span>' +
                                 '</div>' +
                                 '<div class="post-meta">' +
@@ -294,7 +292,6 @@
                                     '<span class="views">조회수 : <b>' + p.views + '</b>회</span>' +
                                 '</div>' +
                             '</div>' +
-                            // 승인 → 승인취소 (회장·부회장에게만, 상태와 관계없이 둘 다 보임)
                             (canApprove ?
                                 '<div class="post-admin">' +
                                     '<button type="button" class="approve-btn" data-act="approve">승인</button>' +
@@ -313,7 +310,7 @@
                 var post = posts.filter(function (p) { return p.id === Number(li.dataset.id); })[0];
                 if (!post) return;
 
-                // 승인 / 승인취소 버튼: 조회수 +1, 내용 펼치기 없이 배지만 바꿈
+                // 승인 / 승인취소 버튼
                 var adminBtn = e.target.closest('.post-admin button');
                 if (adminBtn) {
                     if (!canApprove) return;
@@ -394,7 +391,7 @@
                     date: today(),
                     views: 0,
                     content: $('w-content').value.trim(),
-                    approved: false          // 관리자 글을 포함해 새 글은 모두 미승인으로 시작
+                    approved: false
                 });
                 savePosts();
                 state.page = 1;

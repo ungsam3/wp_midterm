@@ -213,12 +213,9 @@
             </div>
         </footer>
         <script>renderNav();</script>
-        <!-- 관리자 버튼 보이기 (회장·부회장·동방장, 10_yes3_auth.js의 getRole)
-             + 버튼(#add-photo)과 연도별 사진 카드마다 호버 시 보이는 삭제 버튼(.g-del-btn)
-             지금은 보이기만 하고, 실제 추가·삭제 기능은 아직 연결 안 함 -->
         <script>
             var role = getRole();
-            var isAdmin = role === 'president' || role === 'vice' || role === 'dbmanager';
+            var isAdmin = role === 'president' || role === 'vice';      // 갤러리 관리는 회장·부회장만 (팀원 PR #79)
             if (isAdmin) {
                 document.getElementById('add-photo').hidden = false;
             }
