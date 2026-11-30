@@ -24,7 +24,7 @@ body {
     position: relative;
     top: 0;
     left: 0;
-    background-image: linear-gradient(to bottom, rgba(6, 11, 30, 0) 20%, #060B1E 100%), url("res/sub_image.jpg");
+    background-image: linear-gradient(to bottom, rgba(6, 11, 30, 0) 20%, #060B1E 100%), url("res/10_sub_image.jpg");
     background-attachment: scroll;
     background-position: center;
     background-size: cover;
@@ -136,7 +136,7 @@ body {
     margin: 0;
     padding: 8px 0;
     list-style: none;
-    background: #161a21 url("res/footer-plate.png");
+    background: #161a21 url("res/10_footer-plate.png");
     border: 1px solid #2c323d;
     border-radius: 12px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
@@ -167,7 +167,7 @@ body {
 .ft-stage {
     position: relative;
     height: 358px;             
-    background: url("res/footer-floor.png") no-repeat center top;
+    background: url("res/10_footer-floor.png") no-repeat center top;
 }
 .ft-item {
     position: absolute;
@@ -269,7 +269,7 @@ body {
 
 .ft-panel {
     padding: 52px 96px 28px;
-    background: #161a21 url("res/footer-plate.png");
+    background: #161a21 url("res/10_footer-plate.png");
 }
 .ft-cols {
     display: flex;

@@ -6,13 +6,13 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #060B1E url("res/sub_image.jpg") center / cover no-repeat fixed;
+    background: #060B1E url("res/10_sub_image.jpg") center / cover no-repeat fixed;
     font-family: "Jua", sans-serif;
     color: #dfe5ee;
 }
 
 * {
-    cursor: url('res/cursor_white.png') 2 2, auto;
+    cursor: url('res/10_cursor_white.png') 2 2, auto;
 }
 
 
@@ -30,7 +30,7 @@ body {
 .coin-stage {
     position: relative;
     height: 210px;
-    background: url("res/footer-floor.png") center bottom / 1180px auto no-repeat, #121620;
+    background: url("res/10_footer-floor.png") center bottom / 1180px auto no-repeat, #121620;
 }
 
 .coin-icon {
@@ -88,18 +88,18 @@ body {
     right: 13%;
     width: 84px;
     height: 90px;
-    background: url("res/footer-bulb.png") center bottom / contain no-repeat;
+    background: url("res/10_footer-bulb.png") center bottom / contain no-repeat;
 }
 .coin-bulb:hover,
 .coin-card:has(#account:target) .coin-bulb {
-    background-image: url("res/footer-bulb-on.png");
+    background-image: url("res/10_footer-bulb-on.png");
 }
 
 
 .coin-panel {
     position: relative;
     padding: 34px 40px 36px;
-    background: #161a21 url("res/footer-plate.png");
+    background: #161a21 url("res/10_footer-plate.png");
     border-top: 1px solid #2c323d;
 }
 

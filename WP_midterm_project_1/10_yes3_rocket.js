@@ -1,6 +1,6 @@
 const FLYERS = [
-    { btnId: "ft-rocket", img: "res/footer-rocket.png", type: "lander-rocket", name: "로켓" },
-    { btnId: "ft-robot",  img: "res/footer-robot.png",  type: "lander-robot",  name: "로봇" }
+    { btnId: "ft-rocket", img: "res/10_footer-rocket.png", type: "lander-rocket", name: "로켓" },
+    { btnId: "ft-robot",  img: "res/10_footer-robot.png",  type: "lander-robot",  name: "로봇" }
 ];
 
 const landingPanel = document.querySelector(
