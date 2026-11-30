@@ -14,11 +14,10 @@
 <body>
     <main class="coin-card">
 
-        <!--위: footer처럼 철판 바닥 위에 로봇 · 톱니바퀴 · 전구-->
+        /*철판 바닥 위에 로봇 · 톱니바퀴 · 전구*/
         <div class="coin-stage" aria-hidden="true">
             <div class="coin-icon coin-robot"><img src="res/footer-robot.png" alt=""></div>
 
-            <!--톱니바퀴: footer 그림체(굵은 검정 외곽선 + 노랑)에 맞춰 SVG로 그림-->
             <div class="coin-icon coin-gear">
                 <svg viewBox="0 0 100 100">
                     <g class="gear-body">
@@ -28,15 +27,12 @@
                 </svg>
             </div>
 
-            <!--전구: 계좌 화면으로 넘어가면 불이 켜짐-->
+            /*전구-계좌 화면으로 넘어가면 불이 켜짐*/
             <div class="coin-icon coin-bulb"></div>
         </div>
 
-        <!--아래: footer처럼 철판 무늬 판넬-->
         <div class="coin-panel">
 
-            <!--2번 화면: 계좌 정보 (주소가 #account일 때만 보임)
-                1번 화면보다 앞에 있어야 ~ 선택자로 1번을 숨길 수 있음-->
             <section class="coin-screen coin-account" id="account">
                 <p class="coin-label">THANK YOU!</p>
                 <h1 class="coin-title">고마워요!</h1>
@@ -59,7 +55,6 @@
                 </div>
             </section>
 
-            <!--1번 화면: BUY US A COIN (처음 보이는 화면)-->
             <section class="coin-screen coin-start" id="start">
                 <p class="coin-label">SUPPORT US</p>
                 <h1 class="coin-title">BUY US A COIN</h1>
