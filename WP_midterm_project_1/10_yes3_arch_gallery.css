@@ -241,13 +241,13 @@
 .lightbox-picture::before {
   content: "";
   position: absolute;
-  /* 주황 만화풍 테이프 (res/scotch_tape_orange.png, 512×512 정사각형에 이미 기울어진 테이프가 가운데 있음)
+  /* 주황 만화풍 테이프 (res/10_scotch_tape_orange.png, 512×512 정사각형에 이미 기울어진 테이프가 가운데 있음)
      → 회전 없이 정사각형 칸의 가운데가 사진 왼쪽 위 모서리에 오도록 */
   top: -100px;
   left: -90px;
   width: 240px;
   height: 240px;
-  background: url("res/scotch_tape_orange.png") no-repeat center / contain;
+  background: url("res/10_scotch_tape_orange.png") no-repeat center / contain;
   pointer-events: none;
   z-index: 2;
 }
@@ -858,5 +858,5 @@ article.gallery2 { padding-top: 25px; }
 
 
 * {
-    cursor: url('res/cursor_white.png') 2 2, auto;
+    cursor: url('res/10_cursor_white.png') 2 2, auto;
 }
