@@ -293,18 +293,18 @@ body {
 
 /* 두 캐러셀 버튼 색: ABOUT US 사진(왼쪽) = 주황, 엉뚱한 발명품(오른쪽) = 파랑 (사이트 포인트 색) */
 .carousel .control-btn {
-    background-color: #ff8800;
-    color: #ffffff;
-}
-.carousel .control-btn:hover {
-    background-color: #ffa030;
-}
-.invent .control-btn {
     background-color: #37a1ff;
     color: #ffffff;
 }
+.carousel .control-btn:hover {
+    background-color: #37a1ff;
+}
+.invent .control-btn {
+    background-color: #ff8800;
+    color: #ffffff;
+}
 .invent .control-btn:hover {
-    background-color: #6db8ff;
+    background-color: #ff8800;
 }
 
 .main2_3 {
