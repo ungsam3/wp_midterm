@@ -291,6 +291,22 @@ body {
     background-color: rgb(236, 236, 236);
 }
 
+/* 두 캐러셀 버튼 색: ABOUT US 사진(왼쪽) = 주황, 엉뚱한 발명품(오른쪽) = 파랑 (사이트 포인트 색) */
+.carousel .control-btn {
+    background-color: #ff8800;
+    color: #ffffff;
+}
+.carousel .control-btn:hover {
+    background-color: #ffa030;
+}
+.invent .control-btn {
+    background-color: #37a1ff;
+    color: #ffffff;
+}
+.invent .control-btn:hover {
+    background-color: #6db8ff;
+}
+
 .main2_3 {
     display: flex;
     flex-direction: column;
@@ -349,8 +365,9 @@ body {
 .main3 {
     background-color: white; 
     width: 100%; 
-    height: 100vh;
+    min-height: 100vh;      /* 화면이 좁아 연혁이 길어지면 섹션도 같이 늘어남 (height 고정이면 아래가 잘림) */
     padding-top: 8vh;
+    padding-bottom: 8vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -392,6 +409,7 @@ body {
     border-left: 3px solid orange; 
     margin-left: 0;
     width: 35vw;
+    min-width: 360px;       /* 좁은 화면에서 줄바꿈이 너무 많아지지 않게 */
 }
 
 .main3 li {
